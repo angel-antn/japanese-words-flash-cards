@@ -23,8 +23,8 @@
  * How the two share a screen, so every screen shows both:
  *   blue (primary)    what you can press or have selected: buttons, links,
  *                     switches, checked rows, focus
- *   pink (highlight)  where you are and how you are doing: the logo, the
- *                     accent under a page title, numbers and steps, progress
+ *   pink (highlight)  where you are and how you are doing: the accent
+ *                     under a page title, numbers and steps, progress
  *                     bars, labels of a box
  */
 :root {

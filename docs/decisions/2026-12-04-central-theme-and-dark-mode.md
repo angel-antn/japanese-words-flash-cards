@@ -22,8 +22,8 @@ Colors were spread over the code: fixed Tailwind colors in the menu, the progres
 
 - **Primary and highlight are the exact brand colors, in both themes, with white text on them**, as the course's cover does. This was the user's call after seeing the alternative: a first version used deeper tones in the light theme (`#1f72c7`, `#d42c70`) so that white text reached a contrast of 4.8:1, and they looked wrong next to the brand. The cost is known and accepted: white text on these colors is about 2.5:1, so text on a colored background should be bold or large.
 - **How the two colors share a screen**, so that every screen shows both:
-  - Blue is what you can press or have selected: buttons, links, switches, checked rows, focus, the arrow of a card.
-  - Pink is where you are and how you are doing: the logo, the short bar under each page title (`.title-accent`), numbers and steps, progress bars, the label of a box, the menu header.
+  - Blue is what you can press or have selected: buttons, links, switches, checked rows, focus, the arrow of a card. The logo in the header is blue too.
+  - Pink is where you are and how you are doing: the short bar under each page title (`.title-accent`), numbers and steps, progress bars, the label of a box, the menu header.
 - **Category chips** are `chip chip-N` (`src/lib/categories.ts`). `chip-N` only sets a hue; the theme sets lightness and chroma, so the 16 chip colors follow light and dark mode from two lines.
 - `theme-color` and the PWA manifest colors in `index.html` and `vite.config.ts` cannot read CSS, so they repeat `#5ea7ef` and white, with a comment pointing to the theme.
 

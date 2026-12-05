@@ -1,7 +1,7 @@
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
-import { Sparkles } from 'lucide-react'
 
 import AppMenu from '@/components/AppMenu'
+import logoUrl from '@/assets/logo.svg'
 import LevelList from '@/routes/LevelList'
 import LevelDetail from '@/routes/LevelDetail'
 import Session from '@/routes/Session'
@@ -15,11 +15,25 @@ function App() {
     <div className="min-h-dvh bg-background text-foreground">
       <header className="border-b">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-4">
-          <Link to="/" className="flex items-center gap-2 font-semibold">
-            <span className="bg-highlight text-highlight-foreground grid size-8 place-items-center rounded-lg">
-              <Sparkles className="size-4" />
+          <Link
+            to="/"
+            aria-label="Japan Flashcards, inicio"
+            className="flex items-center gap-3 font-semibold"
+          >
+            {/* The logo is used as a mask so its color comes from the theme. */}
+            <span
+              role="img"
+              aria-label="Academia Himeji"
+              className="bg-primary block h-9 shrink-0"
+              style={{
+                aspectRatio: '1828 / 606',
+                mask: `url(${logoUrl}) center / contain no-repeat`,
+                WebkitMask: `url(${logoUrl}) center / contain no-repeat`,
+              }}
+            />
+            <span className="text-muted-foreground after:bg-highlight hidden border-l pl-3 text-sm font-medium after:mt-0.5 after:block after:h-0.5 after:w-4/5 after:rounded-full sm:block">
+              Japan Flashcards
             </span>
-            Japan Flashcards
           </Link>
           {!inSession && <AppMenu />}
         </div>

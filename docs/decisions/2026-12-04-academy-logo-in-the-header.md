@@ -1,4 +1,4 @@
-# Academy logo in the header
+# Academy logo in the header and app icon
 
 - **Date:** 2026-12-04
 - **Status:** active
@@ -16,4 +16,10 @@ The header shows the academy's logo (castle and wordmark) in place of the generi
 ## Why
 A mask keeps the color in the theme instead of in the image file, in line with the [central theme](2026-12-04-central-theme-and-dark-mode.md).
 
-Still unchanged: the favicon and the PWA icons in `public/` keep the old purple design. The theory text stays written from scratch, not copied from the slides.
+**App icon.** The installed app (PWA) and the browser tab use the castle alone, in white on the brand blue `#5ea7ef`:
+
+- `public/pwa-512.png` and `public/pwa-192.png` are full-bleed squares, because phones cut the icon to their own shape. The castle is 285 px of the 512, which keeps it inside the safe zone of maskable icons.
+- `public/favicon.svg` is the same drawing with rounded corners.
+- The castle is the part of `src/assets/logo.svg` to the left of the wordmark. The PNGs were rendered from that SVG with a short Swift script; there is no build step for them.
+
+The theory text stays written from scratch, not copied from the slides.

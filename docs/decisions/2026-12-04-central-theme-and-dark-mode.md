@@ -40,4 +40,4 @@ The first version had the roles the other way round (pink primary, blue secondar
 - A fixed rule for which color does what keeps screens balanced without deciding case by case.
 - No switch library was added: the component is about 45 lines and none was installed.
 
-Not changed: the app icon and favicon (`public/`) keep their old purple; they are image files, not part of the CSS theme.
+The app icon and favicon are image files, so they repeat the brand blue; see the [logo decision](2026-12-04-academy-logo-in-the-header.md).

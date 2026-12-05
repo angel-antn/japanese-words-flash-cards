@@ -27,7 +27,7 @@ Then add a line to the index below. When a decision changes, the old one is not 
 ## Index
 
 <!-- newest first: - [YYYY-MM-DD — Title](file.md) — one-line summary -->
-- [2026-12-04 — Academy logo in the header](2026-12-04-academy-logo-in-the-header.md) — the Academia Himeji logo, used with the academy's permission as stated by the user; traced to `src/assets/logo.svg` and colored by the theme
+- [2026-12-04 — Academy logo in the header and app icon](2026-12-04-academy-logo-in-the-header.md) — the Academia Himeji logo, used with the academy's permission as stated by the user; traced to `src/assets/logo.svg`; the app icon is its castle in white on blue
 - [2026-12-04 — Central theme, brand palette and dark mode](2026-12-04-central-theme-and-dark-mode.md) — all colors are tokens in `src/index.css` (blue `#5ea7ef` primary, pink `#ff7bac` secondary, and what each is used for); dark mode switch; home redesign
 - [2026-12-04 — Skip the gist CDN cache](2026-12-04-skip-the-gist-cdn-cache.md) — gist requests carry a timestamp so an edited gist shows on the next load, not 5 minutes later
 - [2026-12-04 — Verb kanji deck](2026-12-04-verb-kanji-deck.md) — `kanji-verbs`: 74 basic verbs in ます form with their kanji, grouped by verb group

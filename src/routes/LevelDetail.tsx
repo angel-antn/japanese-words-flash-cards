@@ -29,6 +29,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent } from '@/components/ui/card'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { categoryColor } from '@/lib/categories'
+import Tip from '@/components/Tip'
 import { isDue } from '@/lib/srs'
 import { canSpeak, speak } from '@/lib/speech'
 import { cn } from '@/lib/utils'
@@ -129,7 +130,7 @@ export default function LevelDetail() {
     >
       <Link to="/">
         <ArrowLeft className="size-4" />
-        Niveles
+        Inicio
       </Link>
     </Button>
   )
@@ -143,12 +144,15 @@ export default function LevelDetail() {
     )
   }
 
+  // Kanji decks list the written form first and the reading second.
+  const kanjiDeck = level.kind === 'kanji'
+
   // No words yet: show loading or error state.
   if (words.length === 0) {
     return (
       <div className="flex flex-col gap-4">
         {BackButton}
-        <h1 className="text-2xl font-bold">{level.name}</h1>
+        <h1 className="title-accent text-2xl font-bold">{level.name}</h1>
         {status === 'error' ? (
           <div className="flex flex-col items-center gap-3 py-12 text-center">
             <AlertCircle className="text-destructive size-8" />
@@ -214,7 +218,7 @@ export default function LevelDetail() {
       <div className="flex flex-col gap-1">
         {BackButton}
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold">{level.name}</h1>
+          <h1 className="title-accent text-2xl font-bold">{level.name}</h1>
           {status === 'loading' && (
             <Loader2 className="text-muted-foreground size-4 animate-spin" />
           )}
@@ -323,7 +327,7 @@ export default function LevelDetail() {
           <ChevronDown className="text-muted-foreground ml-auto size-4 transition-transform group-open:rotate-180" />
         </summary>
         <div className="flex flex-col gap-4 px-6 pb-6">
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
             <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
             <input
@@ -368,8 +372,8 @@ export default function LevelDetail() {
           {allCategories.map((cat) => {
             const on = categories.includes(cat)
             return (
+              <Tip key={cat} text={level.categoryNotes?.[cat]}>
               <button
-                key={cat}
                 type="button"
                 aria-pressed={on}
                 onClick={() =>
@@ -385,6 +389,7 @@ export default function LevelDetail() {
               >
                 {cap(cat)}
               </button>
+              </Tip>
             )
           })}
         </div>
@@ -392,9 +397,10 @@ export default function LevelDetail() {
       </details>
 
       {/* Selection controls */}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-muted-foreground text-sm whitespace-nowrap">
-          {visibleSelected} de {visible.length} seleccionadas
+          <span className="text-highlight font-semibold">{visibleSelected}</span> de{' '}
+          {visible.length} seleccionadas
         </span>
         <div className="flex gap-1.5">
           <Button
@@ -438,7 +444,9 @@ export default function LevelDetail() {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1">
-                    <span className="text-lg font-medium">{word.word}</span>
+                    <span className="text-lg font-medium">
+                      {(kanjiDeck && word.kanji) || word.word}
+                    </span>
                     {canSpeak && (
                       <Button
                         variant="ghost"
@@ -455,17 +463,23 @@ export default function LevelDetail() {
                     )}
                   </div>
                   <p className="text-muted-foreground flex gap-2 text-sm">
-                    {word.kanji && <span className="shrink-0">{word.kanji}</span>}
-                    <span className="truncate">{word.meaning}</span>
+                    {word.kanji && (
+                      <span className="shrink-0">
+                        {kanjiDeck ? word.word : word.kanji}
+                      </span>
+                    )}
+                    <span className="min-w-0 break-words">{word.meaning}</span>
                   </p>
                 </div>
                 <div className="flex shrink-0 flex-col items-end justify-center gap-1">
-                  <Badge
-                    className={`${colorOf(word.category)} px-1.5 py-0 text-[11px]`}
-                    variant="outline"
-                  >
-                    {cap(word.category)}
-                  </Badge>
+                  <Tip text={level.categoryNotes?.[word.category]}>
+                    <Badge
+                      className={`${colorOf(word.category)} px-1.5 py-0 text-[11px]`}
+                      variant="outline"
+                    >
+                      {cap(word.category)}
+                    </Badge>
+                  </Tip>
                   {stat.seen > 0 && (
                     <Badge
                       className="px-1.5 py-0 text-[11px]"

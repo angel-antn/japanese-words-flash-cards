@@ -90,7 +90,6 @@ export default function FlashcardView({
 
       {!revealed ? (
         <Button
-          variant="secondary"
           size="lg"
           className="w-full max-w-xs"
           onClick={() => flip.flip()}
@@ -111,7 +110,7 @@ export default function FlashcardView({
           </Button>
           <Button
             size="lg"
-            className="flex-1 bg-[var(--success)] text-white hover:bg-[var(--success)]/90"
+            className="flex-1 bg-success text-success-foreground hover:bg-success/90"
             onClick={() => onAnswer(true)}
           >
             <Check className="size-4" />

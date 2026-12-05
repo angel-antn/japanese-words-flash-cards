@@ -41,7 +41,7 @@ function isStandalone(): boolean {
 function Step({ n, children }: { n: number; children: ReactNode }) {
   return (
     <li className="flex items-start gap-3">
-      <span className="bg-primary text-primary-foreground grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold">
+      <span className="bg-highlight text-highlight-foreground grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold">
         {n}
       </span>
       <span className="pt-0.5 text-sm leading-relaxed">{children}</span>
@@ -86,10 +86,10 @@ export default function InstallGuide() {
         >
           <Link to="/">
             <ArrowLeft className="size-4" />
-            Niveles
+            Inicio
           </Link>
         </Button>
-        <h1 className="text-2xl font-bold">Instalar la app</h1>
+        <h1 className="title-accent text-2xl font-bold">Instalar la app</h1>
         <p className="text-muted-foreground text-sm">
           Instálala en tu teléfono para abrirla como una app y usarla sin
           conexión.
@@ -97,8 +97,8 @@ export default function InstallGuide() {
       </div>
 
       {installed && (
-        <div className="flex items-center gap-3 rounded-lg border border-[var(--success)] bg-[var(--success)]/10 p-4">
-          <CheckCircle2 className="size-5 text-[var(--success)]" />
+        <div className="flex items-center gap-3 rounded-lg border border-success bg-success/10 p-4">
+          <CheckCircle2 className="size-5 text-success" />
           <p className="text-sm font-medium">
             Ya tienes la app instalada. ¡Listo! 🎉
           </p>
@@ -116,7 +116,7 @@ export default function InstallGuide() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Smartphone className="size-5" />
+            <Smartphone className="text-primary size-5" />
             Android (Chrome)
           </CardTitle>
         </CardHeader>
@@ -146,7 +146,7 @@ export default function InstallGuide() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Share2 className="size-5" />
+            <Share2 className="text-primary size-5" />
             iPhone / iPad (Safari)
           </CardTitle>
         </CardHeader>

@@ -4,49 +4,107 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * THEME — every color of the app is defined here, and only here.
+ * Components use the semantic names (bg-primary, text-highlight, bg-success…),
+ * never a fixed Tailwind color or a hex value. To restyle the app, edit the two
+ * blocks below: `:root` is the light theme and `.dark` the dark one.
+ *
+ * The palette comes from two brand colors: blue is the primary one and pink
+ * the secondary.
+ *   --brand-blue / --brand-pink  the exact brand colors, #5ea7ef and #ff7bac.
+ *                                Primary and highlight use them as they are,
+ *                                in both themes, with white text on top, as
+ *                                the brand does. That text has low contrast
+ *                                (about 2.5:1): keep it bold or large.
+ *   --primary                    blue for actions: buttons, links, selection
+ *   --highlight                  pink, the secondary color
+ *
+ * How the two share a screen, so every screen shows both:
+ *   blue (primary)    what you can press or have selected: buttons, links,
+ *                     switches, checked rows, focus
+ *   pink (highlight)  where you are and how you are doing: the logo, the
+ *                     accent under a page title, numbers and steps, progress
+ *                     bars, labels of a box
+ */
 :root {
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.51 0.23 277);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+
+  --brand-pink: #ff7bac;
+  --brand-blue: #5ea7ef;
+
+  --background: #ffffff;
+  --foreground: oklch(0.2 0.02 255);
+  --card: #ffffff;
+  --card-foreground: oklch(0.2 0.02 255);
+  --popover: #ffffff;
+  --popover-foreground: oklch(0.2 0.02 255);
+
+  --primary: var(--brand-blue);
+  --primary-foreground: #ffffff;
+  --highlight: var(--brand-pink);
+  --highlight-foreground: #ffffff;
+
+  --secondary: oklch(0.965 0.012 255);
+  --secondary-foreground: oklch(0.25 0.03 255);
+  --muted: oklch(0.965 0.012 255);
+  --muted-foreground: oklch(0.52 0.02 255);
+  --accent: oklch(0.955 0.02 255);
+  --accent-foreground: oklch(0.25 0.03 255);
+
   --destructive: oklch(0.577 0.245 27.325);
-  --success: oklch(0.62 0.19 149);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.51 0.23 277);
+  --destructive-foreground: #ffffff;
+  --success: oklch(0.56 0.17 149);
+  --success-foreground: #ffffff;
+  /* The flame of the daily streak. */
+  --streak: oklch(0.7 0.19 45);
+
+  --border: oklch(0.915 0.015 255);
+  --input: oklch(0.915 0.015 255);
+  --ring: var(--brand-blue);
+  /* Dimmed backdrop behind dialogs and the menu. */
+  --overlay: oklch(0.2 0.03 255 / 50%);
+
+  /* Category chips: one lightness and chroma for all, a different hue each. */
+  --chip-bg: 0.95 0.04;
+  --chip-fg: 0.4 0.13;
+  --chip-border: 0.88 0.06;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.62 0.19 277);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  --background: oklch(0.17 0.015 265);
+  --foreground: oklch(0.97 0.005 265);
+  --card: oklch(0.215 0.018 265);
+  --card-foreground: oklch(0.97 0.005 265);
+  --popover: oklch(0.235 0.02 265);
+  --popover-foreground: oklch(0.97 0.005 265);
+
+  --primary: var(--brand-blue);
+  --primary-foreground: #ffffff;
+  --highlight: var(--brand-pink);
+  --highlight-foreground: #ffffff;
+
+  --secondary: oklch(0.275 0.02 265);
+  --secondary-foreground: oklch(0.97 0.005 265);
+  --muted: oklch(0.275 0.02 265);
+  --muted-foreground: oklch(0.73 0.02 265);
+  --accent: oklch(0.3 0.025 265);
+  --accent-foreground: oklch(0.97 0.005 265);
+
+  --destructive: oklch(0.66 0.2 22);
+  --destructive-foreground: #ffffff;
   --success: oklch(0.7 0.17 149);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.62 0.19 277);
+  --success-foreground: #06240f;
+  --streak: oklch(0.75 0.17 50);
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: var(--brand-blue);
+  --overlay: oklch(0 0 0 / 60%);
+
+  --chip-bg: 0.3 0.06;
+  --chip-fg: 0.9 0.07;
+  --chip-border: 0.4 0.08;
 }
 
 @theme inline {
@@ -62,6 +120,10 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-blue: var(--brand-blue);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -69,7 +131,11 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-streak: var(--streak);
+  --color-overlay: var(--overlay);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -85,4 +151,42 @@
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
   }
+}
+
+/*
+ * Category chips. `chip-N` only picks the hue; lightness and chroma come from
+ * the theme (--chip-bg, --chip-fg, --chip-border), so chips follow light and
+ * dark mode. Hues are spread so that neighbors look different.
+ */
+.chip {
+  background-color: oklch(var(--chip-bg) var(--chip-h));
+  color: oklch(var(--chip-fg) var(--chip-h));
+  border-color: oklch(var(--chip-border) var(--chip-h));
+}
+.chip-0 { --chip-h: 25; }
+.chip-1 { --chip-h: 60; }
+.chip-2 { --chip-h: 90; }
+.chip-3 { --chip-h: 130; }
+.chip-4 { --chip-h: 160; }
+.chip-5 { --chip-h: 185; }
+.chip-6 { --chip-h: 210; }
+.chip-7 { --chip-h: 235; }
+.chip-8 { --chip-h: 255; }
+.chip-9 { --chip-h: 275; }
+.chip-10 { --chip-h: 295; }
+.chip-11 { --chip-h: 315; }
+.chip-12 { --chip-h: 335; }
+.chip-13 { --chip-h: 350; }
+.chip-14 { --chip-h: 10; }
+.chip-15 { --chip-h: 45; }
+
+/* Short pink bar under a page title: the secondary color's mark on every screen. */
+.title-accent::after {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 0.25rem;
+  margin-top: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--highlight);
 }

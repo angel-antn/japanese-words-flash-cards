@@ -1,17 +1,19 @@
 # Japan Flashcards
 
-PWA para estudiar vocabulario japonés por nivel JLPT. React + Vite + Tailwind, sin backend: los datos viven en gists de GitHub y el progreso en el navegador.
+A PWA for studying Japanese: vocabulary flashcards by JLPT level, kanji decks and grammar theory with exercises. React + Vite + Tailwind, no backend: the data lives in GitHub gists and progress is kept in the browser. The interface is in Spanish.
 
-## Qué hace
+## What it does
 
-- **Niveles**: N5 activo; N4 y N3 aparecen como "Próximamente" cuando el manifiesto los lista con `url: ""`.
-- **Filtro** por categoría (chips de color), búsqueda por kana, kanji o significado, y orden por más falladas, no vistas o あ → ん.
-- **Tres modos**: Flashcard, Elegir (opción múltiple) y Escribir (español → kana, acepta katakana y kanji).
-- **Repetición espaciada** tipo Leitner: 5 cajas con intervalos de 0, 1, 3, 7 y 21 días. "Repaso del día" juega las vencidas, "Practicar las que fallo" las falladas alguna vez.
-- **Sesión**: categoría visible, audio con `speechSynthesis`, deshacer la última respuesta, atajos de teclado (espacio voltea, ← fallé, → acerté, 1-4 en Elegir), y "Repetir solo estas" al terminar.
-- **Tu progreso**: racha, sesiones y aciertos de la semana, calendario de 8 semanas, barra por etapa Leitner y categorías donde más fallas. Desde ahí se borran los datos locales.
+- **Levels**: N5 is active; N4 and N3 show as "Próximamente" (coming soon) when the manifest lists them with `url: ""`.
+- **Filter** by category (colored chips), search by kana, kanji or meaning, and sort by most missed, unseen or あ → ん.
+- **Three modes**: Flashcard, Elegir (multiple choice) and Escribir (typing, Spanish → kana; accepts katakana and kanji).
+- **Spaced repetition**, Leitner style: 5 boxes with intervals of 0, 1, 3, 7 and 21 days. "Repaso del día" plays the words that are due, "Practicar las que fallo" the ones missed at least once.
+- **Session**: visible category, audio through `speechSynthesis`, undo for the last answer, keyboard shortcuts (space flips, ← missed, → got it, 1-4 in Elegir), and "Repetir solo estas" at the end.
+- **Kanji**: decks marked `kind: "kanji"` use the same engine but quiz the written form: the card shows the kanji, and the reading goes with the answer. In Escribir you read the kanji and type its reading.
+- **Teoría** (theory): grammar topics by level, each a short reading page with patterns, tables and examples, plus a question pool to practice one topic or the whole level. Four exercise types: single choice, fill in the blank (typed in kana), and translation in both directions by tapping word tiles in order. A quiz favors the questions seen least. The reading page shows rōmaji above the kana, generated in the app, with a button to hide it.
+- **Tu progreso** (your progress): streak, sessions and correct answers for the week, an 8-week calendar, a bar per Leitner stage and the categories with the most misses. Local data is deleted from here.
 
-## Desarrollo
+## Development
 
 ```bash
 pnpm install
@@ -20,40 +22,60 @@ pnpm build     # tsc + vite build → dist/
 pnpm lint
 ```
 
-Deploy en Netlify con `netlify.toml` (Node 22, publica `dist/`).
+Deployed on Netlify with `netlify.toml` (Node 22, publishes `dist/`).
 
-## Datos
+## Data
 
-La app carga en vivo desde gists, sin rebuild:
+The app loads live from gists, with no rebuild:
 
-1. **Manifiesto** (`MANIFEST_URL` en `src/data/manifest.ts`): array de niveles `{ id, name, description, url }`. Con `url: ""` el nivel sale deshabilitado.
-2. **Gist por nivel**: array de palabras.
+1. **Manifest** (`MANIFEST_URL` in `src/data/manifest.ts`): an array of levels `{ id, name, description, url }`. A level with `url: ""` shows as disabled. An optional `categoryNotes` object (`{ "<category>": "<note>" }`) gives a category a tooltip, used for the examples of each counter. An optional `glyph` is the Japanese character shown as the card's emblem on the home. An optional `hideKanjiInQuestion: true` hides the kanji while the Japanese side is the question, for levels where it gives the answer away.
+2. **One gist per level**: an array of words.
 
 ```json
 { "id": 1, "word": "いしゃ", "kanji": "医者", "meaning": "Doctor", "category": "profesiones" }
 ```
 
-`kanji` puede ser `null`. `category` en minúsculas; si falta cae en `variados`. Las URLs de página de gist se convierten a raw automáticamente. Hay caché en `localStorage` como respaldo offline.
+`kanji` can be `null`. `category` is lowercase; when missing, the word falls under `variados`. Gist page URLs are converted to raw automatically. A `localStorage` cache serves as the offline fallback.
 
-Para añadir o actualizar un nivel desde Claude Code: `/add-level` (`.claude/skills/add-level`). Valida el JSON, sube el gist y actualiza el manifiesto.
+3. **Theory index** (`THEORY_URL` in `src/data/manifest.ts`): an array of theory levels `{ id, name, description, url }`, each pointing to a gist shaped `{ topics, questions }`. The types are in `src/data/theory.ts`. Check a level before uploading it:
 
-## Estructura
+```bash
+node scripts/validate-theory.mjs level.json   # or the gist URL
+```
+
+Other optional fields of a manifest level: `kind: "kanji"` (see Kanji above).
+
+Content never needs a code change: a new deck, kanji level, theory level or topic is only gists. To add or update a level from Claude Code: `/add-level` (`.claude/skills/add-level`). It validates the JSON, uploads the gist and updates the manifest. For theory levels and topics: `/add-theory` (`.claude/skills/add-theory`).
+
+## Structure
 
 ```
 src/
-  context/FlashcardsContext.tsx  estado global: niveles, selección, stats, sesión, Leitner
-  data/                          tipos, carga remota y caché, URL del manifiesto
-  routes/                        LevelList (home), LevelDetail, Session, Progress, InstallGuide
-  components/                    FlashcardView, ChoiceView, TypingView, SessionSummary, ui/
-  lib/                           categories (colores de chips), srs, speech, utils
+  context/FlashcardsContext.tsx  global state: levels, selection, stats, session, Leitner
+  data/                          types, remote loading and cache, manifest URLs, theory types and loading
+  routes/                        LevelList (home), LevelDetail, Session, Theory, Progress, InstallGuide
+  components/                    FlashcardView, ChoiceView, TypingView, TheoryQuestion, Jp, SessionSummary, Tip, ui/
+  lib/                           categories (chip hues), theme (dark mode), srs, speech, kana, romaji, utils
+scripts/
+  validate-theory.mjs            checks a theory level before it goes to its gist
+  check-romaji.mjs               self-check for the kana → rōmaji converter
+docs/
+  decisions/                     knowledge vault: one markdown file per project decision
 ```
 
-## Almacenamiento local
+## Theme
 
-| Clave          | Contenido                                        |
+Every color is a token in `src/index.css`: `:root` is the light theme and `.dark` the dark one. The palette is blue `#5ea7ef` (`primary`: what you can press or have selected) and pink `#ff7bac` (`highlight`: titles, numbers, progress). Components use the semantic names (`bg-primary`, `text-highlight`, `bg-success`…), never a fixed color. Dark mode is a switch in the menu and follows the system until the user chooses.
+
+## Local storage
+
+| Key            | Contents                                         |
 | -------------- | ------------------------------------------------ |
-| `jf.selection` | ids seleccionados por nivel                      |
-| `jf.stats`     | por palabra: `seen`, `wrong`, `box`, `due`       |
-| `jf.days`      | días con práctica (racha y calendario)           |
-| `jf.sessions`  | últimas 200 sesiones terminadas                  |
-| `jf.cache:*`   | manifiesto y palabras para uso offline           |
+| `jf.selection` | selected ids per level                           |
+| `jf.stats`     | per word: `seen`, `wrong`, `box`, `due`          |
+| `jf.days`      | days with practice (streak and calendar)         |
+| `jf.sessions`  | the last 200 finished sessions                   |
+| `jf.theory`    | times each theory question was shown             |
+| `jf.romaji`    | `off` when rōmaji is hidden in the theory        |
+| `jf.theme`     | `light` or `dark`, once chosen in the menu       |
+| `jf.cache:*`   | manifests, words and theory for offline use      |

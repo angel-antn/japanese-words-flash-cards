@@ -20,6 +20,7 @@ import {
 } from '@/data/theory'
 import { matchesAnswer } from '@/lib/kana'
 import Jp from '@/components/Jp'
+import { toKana, type Aid } from '@/lib/furigana'
 import { canSpeak, speak } from '@/lib/speech'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -38,12 +39,14 @@ type OnResult = (correct: boolean) => void
 
 function Choice({
   q,
-  romaji,
+  aid,
+  known,
   done,
   onResult,
 }: {
   q: ChoiceQuestion
-  romaji: boolean
+  aid: Aid
+  known?: Set<string>
   done: boolean
   onResult: OnResult
 }) {
@@ -85,8 +88,8 @@ function Choice({
                 String.fromCharCode(65 + i)
               )}
             </span>
-            <span className={cn('min-w-0 break-words', romaji && 'leading-loose')}>
-              <Jp text={opt} romaji={romaji} />
+            <span className={cn('min-w-0 break-words', aid !== 'none' && 'leading-loose')}>
+              <Jp text={opt} aid={aid} known={known} />
             </span>
           </button>
         )
@@ -158,13 +161,15 @@ const TILE =
 
 function Translate({
   q,
-  romaji,
+  aid,
+  known,
   done,
   correct,
   onResult,
 }: {
   q: TranslateQuestion
-  romaji: boolean
+  aid: Aid
+  known?: Set<string>
   done: boolean
   correct: boolean
   onResult: OnResult
@@ -202,7 +207,7 @@ function Translate({
             onClick={() => setChosen((c) => c.filter((x) => x !== i))}
             className={cn(TILE, 'border-primary/40 font-medium')}
           >
-            <Jp text={tiles[i]} romaji={romaji} />
+            <Jp text={tiles[i]} aid={aid} known={known} />
           </button>
         ))}
       </div>
@@ -218,11 +223,14 @@ function Translate({
               className={cn(
                 TILE,
                 used
-                  ? 'bg-muted text-transparent shadow-none'
+                  ? 'bg-muted shadow-none'
                   : 'hover:border-primary hover:bg-primary/5 active:translate-y-px'
               )}
             >
-              <Jp text={tile} romaji={romaji} />
+              {/* A used tile keeps its size but hides its text, furigana included. */}
+              <span className={used ? 'opacity-0' : undefined}>
+                <Jp text={tile} aid={aid} known={known} />
+              </span>
             </button>
           )
         })}
@@ -241,16 +249,18 @@ function Translate({
 function FillSentence({
   q,
   value,
-  romaji,
+  aid,
+  known,
 }: {
   q: FillQuestion
   value: string
-  romaji: boolean
+  aid: Aid
+  known?: Set<string>
 }) {
   const [before, after] = q.prompt.split(BLANK)
   return (
     <p lang="ja" className="text-2xl leading-loose font-semibold break-words">
-      <Jp text={before} romaji={romaji} />
+      <Jp text={before} aid={aid} known={known} />
       <span
         className={cn(
           'border-primary mx-1 inline-block min-w-12 border-b-2 px-1 text-center',
@@ -259,7 +269,7 @@ function FillSentence({
       >
         {value || '？'}
       </span>
-      <Jp text={after} romaji={romaji} />
+      <Jp text={after} aid={aid} known={known} />
     </p>
   )
 }
@@ -267,12 +277,14 @@ function FillSentence({
 export default function TheoryQuestion({
   question: q,
   topicTitle,
-  romaji,
+  aid,
+  known,
   onNext,
 }: {
   question: Question
   topicTitle?: string
-  romaji: boolean
+  aid: Aid
+  known?: Set<string>
   onNext: (correct: boolean) => void
 }) {
   const [correct, setCorrect] = useState<boolean | null>(null)
@@ -290,24 +302,28 @@ export default function TheoryQuestion({
           {type.label}
         </span>
         {q.type === 'fill' ? (
-          <FillSentence q={q} value={fillValue} romaji={romaji} />
+          <FillSentence q={q} value={fillValue} aid={aid}
+          known={known} />
         ) : (
           <p
             lang={jpPrompt ? 'ja' : undefined}
             className={cn(
               'font-semibold break-words',
               jpPrompt ? 'text-2xl' : 'text-xl',
-              romaji ? 'leading-loose' : 'leading-relaxed'
+              aid !== 'none' ? 'leading-loose' : 'leading-relaxed'
             )}
           >
-            <Jp text={q.prompt} romaji={romaji} />
+            <Jp text={q.prompt} aid={aid} known={known} />
           </p>
         )}
         {q.type === 'fill' && (
           <p className="text-muted-foreground text-sm">{q.es}</p>
         )}
         {topicTitle && (
-          <p className="text-muted-foreground/80 text-xs">{topicTitle}</p>
+          <p className="text-muted-foreground/80 text-xs">
+            {/* A reading's title may carry kanji markup; no aid at this size. */}
+            <Jp text={topicTitle} aid="none" />
+          </p>
         )}
         {jpPrompt && canSpeak && q.type !== 'fill' && (
           <Button
@@ -315,7 +331,7 @@ export default function TheoryQuestion({
             size="icon"
             className="text-muted-foreground absolute top-2 right-2"
             aria-label="Escuchar la oración"
-            onClick={() => speak(q.prompt.replace(/\s/g, ''))}
+            onClick={() => speak(toKana(q.prompt).replace(/\s/g, ''))}
           >
             <Volume2 className="size-4" />
           </Button>
@@ -323,7 +339,8 @@ export default function TheoryQuestion({
       </div>
 
       {q.type === 'choice' ? (
-        <Choice q={q} romaji={romaji} done={done} onResult={setCorrect} />
+        <Choice q={q} aid={aid}
+          known={known} done={done} onResult={setCorrect} />
       ) : q.type === 'fill' ? (
         <Fill
           q={q}
@@ -336,7 +353,8 @@ export default function TheoryQuestion({
       ) : (
         <Translate
           q={q}
-          romaji={romaji}
+          aid={aid}
+          known={known}
           done={done}
           correct={!!correct}
           onResult={setCorrect}
@@ -366,13 +384,13 @@ export default function TheoryQuestion({
                 {correct ? '¡Correcto!' : 'Respuesta correcta'}
               </p>
               {!correct && (
-                <p className={cn('text-lg break-words', romaji && 'leading-loose')}>
-                  <Jp text={answerText(q)} romaji={romaji} />
+                <p className={cn('text-lg break-words', aid !== 'none' && 'leading-loose')}>
+                  <Jp text={answerText(q)} aid={aid} known={known} />
                 </p>
               )}
               {q.explain && (
                 <p className="text-muted-foreground mt-1 text-sm break-words">
-                  <Jp text={q.explain} romaji={romaji} />
+                  <Jp text={q.explain} aid={aid} known={known} />
                 </p>
               )}
             </div>

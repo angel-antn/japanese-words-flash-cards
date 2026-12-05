@@ -27,6 +27,7 @@ Then add a line to the index below. When a decision changes, the old one is not 
 ## Index
 
 <!-- newest first: - [YYYY-MM-DD — Title](file.md) — one-line summary -->
+- [2026-12-05 — Readings section](2026-12-05-readings-section.md) — a section to practice reading: 20 readings and 200 questions per level, written with kanji and a choice of furigana, rōmaji or nothing; translation on tap; own index gist
 - [2026-12-04 — Introductory level](2026-12-04-introductory-level.md) — "Kanji introductorio" (10 kanji, 68 cards) and "Teoría introductorio" (15 topics, 330 questions); level 1 kanji deck cleaned so no word repeats across the three kanji decks
 - [2026-12-04 — Academy logo in the header and app icon](2026-12-04-academy-logo-in-the-header.md) — the Academia Himeji logo, used with the academy's permission as stated by the user; traced to `src/assets/logo.svg`; the app icon is its castle in white on blue
 - [2026-12-04 — Central theme, brand palette and dark mode](2026-12-04-central-theme-and-dark-mode.md) — all colors are tokens in `src/index.css` (blue `#5ea7ef` primary, pink `#ff7bac` secondary, and what each is used for); dark mode switch; home redesign

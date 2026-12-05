@@ -10,6 +10,7 @@ A PWA for studying Japanese: vocabulary flashcards by JLPT level, kanji decks an
 - **Spaced repetition**, Leitner style: 5 boxes with intervals of 0, 1, 3, 7 and 21 days. "Repaso del día" plays the words that are due, "Practicar las que fallo" the ones missed at least once.
 - **Session**: visible category, audio through `speechSynthesis`, undo for the last answer, keyboard shortcuts (space flips, ← missed, → got it, 1-4 in Elegir), and "Repetir solo estas" at the end.
 - **Kanji**: decks marked `kind: "kanji"` use the same engine but quiz the written form: the card shows the kanji, and the reading goes with the answer. In Escribir you read the kanji and type its reading.
+- **Lecturas** (readings): short texts to practice reading, 20 per level, written with the grammar and vocabulary of that level. They are written with kanji, and the reader chooses the aid: furigana (default), rōmaji or none; furigana can be left off the kanji of the level's kanji decks. The page is Japanese only; tapping a sentence shows the translation of that sentence. Each reading has a pool of questions.
 - **Teoría** (theory): grammar topics by level, each a short reading page with patterns, tables and examples, plus a question pool to practice one topic or the whole level. Four exercise types: single choice, fill in the blank (typed in kana), and translation in both directions by tapping word tiles in order. A quiz favors the questions seen least. The reading page and the exercises show rōmaji above the kana, generated in the app, with a switch to hide it. Typed answers are accepted in kana or rōmaji.
 - **Tu progreso** (your progress): streak, sessions and correct answers for the week, an 8-week calendar, a bar per Leitner stage and the categories with the most misses. Local data is deleted from here.
 
@@ -43,9 +44,11 @@ The app loads live from gists, with no rebuild:
 node scripts/validate-theory.mjs level.json   # or the gist URL
 ```
 
+4. **Readings index** (`READINGS_URL`): an array of reading levels, each pointing to a gist shaped `{ readings, questions }`. The types are in `src/data/readings.ts`. Check a level with `node scripts/validate-readings.mjs level.json`.
+
 Other optional fields of a manifest level: `kind: "kanji"` (see Kanji above).
 
-Content never needs a code change: a new deck, kanji level, theory level or topic is only gists. To add or update a level from Claude Code: `/add-level` (`.claude/skills/add-level`). It validates the JSON, uploads the gist and updates the manifest. For theory levels and topics: `/add-theory` (`.claude/skills/add-theory`).
+Content never needs a code change: a new deck, kanji level, theory level or topic is only gists. To add or update a level from Claude Code: `/add-level` (`.claude/skills/add-level`). It validates the JSON, uploads the gist and updates the manifest. For theory levels and topics: `/add-theory` (`.claude/skills/add-theory`). For readings: `/add-readings`.
 
 ## Structure
 
@@ -53,11 +56,12 @@ Content never needs a code change: a new deck, kanji level, theory level or topi
 src/
   context/FlashcardsContext.tsx  global state: levels, selection, stats, session, Leitner
   data/                          types, remote loading and cache, manifest URLs, theory types and loading
-  routes/                        LevelList (home), LevelDetail, Session, Theory, Progress, InstallGuide
-  components/                    FlashcardView, ChoiceView, TypingView, TheoryQuestion, Jp, SessionSummary, Tip, ui/
-  lib/                           categories (chip hues), theme (dark mode), srs, speech, kana, romaji, utils
+  routes/                        LevelList (home), LevelDetail, Session, Readings, Theory, Progress, InstallGuide
+  components/                    FlashcardView, ChoiceView, TypingView, TheoryQuestion, QuizRun, Jp, SessionSummary, Tip, ui/
+  lib/                           categories (chip hues), theme (dark mode), srs, speech, kana, romaji, furigana, utils
 scripts/
   validate-theory.mjs            checks a theory level before it goes to its gist
+  validate-readings.mjs          checks a reading level before it goes to its gist
   check-romaji.mjs               self-check for the kana → rōmaji converter
 docs/
   decisions/                     knowledge vault: one markdown file per project decision
@@ -76,6 +80,8 @@ Every color is a token in `src/index.css`: `:root` is the light theme and `.dark
 | `jf.days`      | days with practice (streak and calendar)         |
 | `jf.sessions`  | the last 200 finished sessions                   |
 | `jf.theory`    | times each theory question was shown             |
+| `jf.readings`  | best quiz result of each reading                 |
+| `jf.readingAid`| `furigana`, `romaji` or `none` in the readings   |
 | `jf.romaji`    | `off` when rōmaji is hidden in the theory        |
 | `jf.theme`     | `light` or `dark`, once chosen in the menu       |
 | `jf.cache:*`   | manifests, words and theory for offline use      |

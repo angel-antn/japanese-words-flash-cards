@@ -13,6 +13,11 @@ export type LevelMeta = {
   url: string
   /** One Japanese character shown as the card's emblem on the home. */
   glyph?: string
+  /**
+   * On a reading level: ids of the kanji decks the learner studies at that
+   * level. Their kanji can be left without furigana in the readings.
+   */
+  kanjiDecks?: string[]
   /** 'kanji' decks quiz the written form; anything else is a vocabulary deck. */
   kind?: 'kanji'
   /** Optional note per category (e.g. examples), shown as a tooltip. */

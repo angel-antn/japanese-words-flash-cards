@@ -7,7 +7,7 @@
 More content is coming soon, starting with level 2. The requirement: adding or changing content must never need a code change or a deploy. Code changes are for new functionality only. The gist structure was reviewed against that.
 
 ## Decision
-The structure already met the requirement and was kept. The code has two fixed URLs and no content: no level id, name or count appears in `src/`.
+The structure already met the requirement and was kept. The code has three fixed URLs (two when this was written) and no content: no level id, name or count appears in `src/`.
 
 | To add | Where | Skill |
 | --- | --- | --- |
@@ -15,12 +15,14 @@ The structure already met the requirement and was kept. The code has two fixed U
 | A kanji level | same, with `kind: "kanji"` and readings in `categoryNotes` | `add-level` |
 | A theory level | new level gist + entry in the theory index | `add-theory` |
 | Topics or questions in a theory level | edit that level's gist | `add-theory` |
+| A reading level, or readings in one | new level gist + entry in the readings index, or edit the level's gist | `add-readings` |
 | Words in a deck, tooltips, a level's name or description | edit the gist | `add-level` |
 
 The two roots, both in `src/data/manifest.ts`:
 
 - `MANIFEST_URL` → main manifest: decks and kanji levels. Optional fields per entry: `kind`, `categoryNotes`, `hideKanjiInQuestion`.
 - `THEORY_URL` → theory index: theory levels, each `{ topics, questions }`.
+- `READINGS_URL` → readings index: reading levels, each `{ readings, questions }`.
 
 What the review added was the missing procedure, not structure: the `add-theory` skill, with the content rules in `.claude/skills/add-theory/content-brief.md`, next to `scripts/validate-theory.mjs`.
 

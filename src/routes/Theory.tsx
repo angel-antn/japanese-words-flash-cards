@@ -4,20 +4,15 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
-  Check,
   ChevronRight,
   Dumbbell,
   Loader2,
   Play,
-  RotateCcw,
   Target,
   Volume2,
-  X,
 } from 'lucide-react'
 
 import {
-  answerText,
-  markSeen,
   readSeen,
   pickQuestions,
   useTheoryLevel,
@@ -25,7 +20,7 @@ import {
   type TheoryLevel as LevelData,
   type Topic,
 } from '@/data/theory'
-import TheoryQuestion from '@/components/TheoryQuestion'
+import QuizRun from '@/components/QuizRun'
 import Jp from '@/components/Jp'
 import { KANA_RUN } from '@/lib/romaji'
 import { useRomaji } from '@/lib/useRomaji'
@@ -460,120 +455,6 @@ function TopicLink({
   )
 }
 
-function QuizRun({
-  levelId,
-  questions,
-  topicTitles,
-  exitTo,
-  onRestart,
-}: {
-  levelId: string
-  questions: Question[]
-  /** Topic id → title, shown under each question. */
-  topicTitles: Record<string, string>
-  exitTo: string
-  onRestart: () => void
-}) {
-  const [results, setResults] = useState<boolean[]>([])
-  const [romaji, toggleRomaji] = useRomaji()
-  const total = questions.length
-  const index = results.length
-
-  if (index >= total) {
-    const right = results.filter(Boolean).length
-    const missed = questions.filter((_, i) => !results[i])
-    return (
-      <div className="flex flex-col gap-6">
-        <div className="bg-card flex flex-col items-center gap-3 rounded-2xl border p-6 text-center shadow-sm">
-          <p className="text-muted-foreground text-sm">Resultado</p>
-          <p className="text-highlight text-5xl font-bold tabular-nums">
-            {right}
-            <span className="text-muted-foreground text-2xl">/{total}</span>
-          </p>
-          <Progress value={(right / total) * 100} className="max-w-xs" />
-          <p className="text-muted-foreground text-sm">
-            {missed.length === 0
-              ? '¡Todas correctas!'
-              : right / total >= 0.7
-                ? '¡Buen trabajo! Repasa las que fallaste.'
-                : 'Sigue practicando: revisa la teoría de las que fallaste.'}
-          </p>
-        </div>
-        <div className="flex flex-wrap justify-center gap-2">
-          <Button onClick={onRestart}>
-            <RotateCcw className="size-4" />
-            Otra ronda
-          </Button>
-          <Button asChild variant="outline">
-            <Link to={exitTo}>Volver a la teoría</Link>
-          </Button>
-        </div>
-        {missed.length > 0 && (
-          <div className="flex flex-col gap-2">
-            <h2 className="font-semibold">Para repasar</h2>
-            <ul className="flex flex-col gap-2">
-              {missed.map((q) => (
-                <li key={q.id} className="rounded-lg border p-3">
-                  <p className={cn('text-sm break-words', romaji && 'leading-loose')}>
-                    <Jp text={q.prompt} romaji={romaji} />
-                  </p>
-                  <p className="flex items-start gap-1.5 font-medium break-words">
-                    <Check className="mt-1 size-4 shrink-0 text-success" />
-                    <span className={cn('min-w-0', romaji && 'leading-loose')}>
-                      <Jp text={answerText(q)} romaji={romaji} />
-                    </span>
-                  </p>
-                  {q.explain && (
-                    <p className="text-muted-foreground text-sm break-words">
-                      <Jp text={q.explain} romaji={romaji} />
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    )
-  }
-
-  const question = questions[index]
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-3">
-        <div className="flex-1">
-          <Progress value={(index / total) * 100} />
-        </div>
-        <span className="text-muted-foreground text-sm tabular-nums">
-          {index + 1}/{total}
-        </span>
-        <Switch
-          checked={romaji}
-          onCheckedChange={toggleRomaji}
-          className="text-muted-foreground text-xs"
-        >
-          Rōmaji
-        </Switch>
-        <Button asChild variant="ghost" size="icon" aria-label="Salir">
-          <Link to={exitTo}>
-            <X className="size-4" />
-          </Link>
-        </Button>
-      </div>
-      <TheoryQuestion
-        key={question.id}
-        question={question}
-        topicTitle={topicTitles[question.topic]}
-        romaji={romaji}
-        onNext={(correct) => {
-          markSeen(levelId, question.id)
-          setResults((r) => [...r, correct])
-        }}
-      />
-    </div>
-  )
-}
-
 /** Picks the questions once per round; QuizRun keeps them for the whole run. */
 function QuizRound({
   levelId,
@@ -611,12 +492,11 @@ function QuizRound({
   return (
     <QuizRun
       key={round}
-      levelId={levelId}
+      scope={levelId}
       questions={questions}
-      topicTitles={Object.fromEntries(
-        level.topics.map((t) => [t.id, t.title])
-      )}
+      subtitleOf={(q) => level.topics.find((t) => t.id === q.topic)?.title}
       exitTo={exitTo}
+      exitLabel="Volver a la teoría"
       onRestart={() => {
         setQuestions(pick())
         setRound((r) => r + 1)

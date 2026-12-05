@@ -67,7 +67,7 @@ const isStrings = (v: unknown): v is string[] =>
   Array.isArray(v) && v.every((x) => typeof x === 'string')
 
 /** Drops questions the quiz could not render, so bad data never crashes it. */
-function validQuestion(q: Question): boolean {
+export function validQuestion(q: Question): boolean {
   if (!q || typeof q.prompt !== 'string' || typeof q.topic !== 'string')
     return false
   if (q.type === 'choice')
@@ -90,7 +90,7 @@ function validateLevel(data: unknown): TheoryLevel | null {
   }
 }
 
-function validateIndex(data: unknown): LevelMeta[] | null {
+export function validateIndex(data: unknown): LevelMeta[] | null {
   if (!Array.isArray(data)) return null
   return data.filter(
     (l) => l && typeof l.id === 'string' && typeof l.url === 'string'
@@ -98,7 +98,7 @@ function validateIndex(data: unknown): LevelMeta[] | null {
 }
 
 /** Cached value first, then the network one. `loading` ends after the fetch. */
-function useRemote<T>(
+export function useRemote<T>(
   url: string | undefined,
   validate: (data: unknown) => T | null
 ) {

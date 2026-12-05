@@ -23,7 +23,7 @@ export default defineConfig({
         name: 'Japan Flashcards',
         short_name: 'JP Cards',
         description:
-          'Estudia japonés con flashcards de vocabulario, kanji y teoría con ejercicios.',
+          'Estudia japonés con flashcards de vocabulario, kanji, lecturas y teoría con ejercicios.',
         lang: 'es',
         // Brand blue and white; keep in step with src/index.css.
         theme_color: '#5ea7ef',

@@ -57,7 +57,7 @@ export default function AppMenu() {
                 Japan Flashcards
               </DialogTitle>
               <DialogDescription className="text-highlight-foreground/80 text-xs">
-                Vocabulario, kanji y teoría, a tu ritmo
+                Vocabulario, kanji, lecturas y teoría
               </DialogDescription>
             </div>
           </div>

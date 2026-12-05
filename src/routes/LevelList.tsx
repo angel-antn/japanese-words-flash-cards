@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   AlertCircle,
   BookOpen,
+  BookOpenText,
   ChevronRight,
   Flame,
   Languages,
@@ -15,6 +16,11 @@ import {
 import type { LevelMeta } from '@/data/types'
 import { readCache, toRawGistUrl } from '@/data/remote'
 import { useTheoryLevels, type TheoryLevel } from '@/data/theory'
+import {
+  readScores,
+  useReadingLevels,
+  type ReadingLevel,
+} from '@/data/readings'
 import { useFlashcards } from '@/context/FlashcardsContext'
 import { isDue } from '@/lib/srs'
 import { Button } from '@/components/ui/button'
@@ -23,7 +29,7 @@ import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/utils'
 
 /** Big character shown on a card when its entry has no `glyph` of its own. */
-const GLYPH = { deck: '語', kanji: '漢', theory: '文' }
+const GLYPH = { deck: '語', kanji: '漢', reading: '読', theory: '文' }
 
 export default function LevelList() {
   const {
@@ -45,6 +51,7 @@ export default function LevelList() {
   }, [levels, ensureWords])
 
   const theory = useTheoryLevels()
+  const readings = useReadingLevels()
   const decks = levels.filter((l) => l.kind !== 'kanji')
   const kanji = levels.filter((l) => l.kind === 'kanji')
 
@@ -71,7 +78,7 @@ export default function LevelList() {
               {levelsLoading && <Loader2 className="size-4 animate-spin" />}
             </h1>
             <p className="text-sm opacity-90">
-              Flashcards, kanji y teoría para practicar a tu ritmo.
+              Flashcards, kanji, lecturas y teoría para practicar a tu ritmo.
             </p>
           </div>
           <dl className="grid grid-cols-3 gap-2 sm:max-w-md">
@@ -105,6 +112,38 @@ export default function LevelList() {
           </Group>
           <Group title="Kanji" icon={<Languages />}>
             {kanji.map((l) => deckCard(l, 'kanji'))}
+          </Group>
+          <Group title="Lecturas" icon={<BookOpenText />}>
+            {(readings.data ?? []).map((level) => {
+              // Counts come from the copy saved on the last visit, if any.
+              const saved = level.url
+                ? readCache<ReadingLevel>(toRawGistUrl(level.url))
+                : null
+              const scores = readScores()
+              const done = saved?.readings.filter(
+                (r) => scores[`${level.id}:${r.id}`]
+              ).length
+              return (
+                <StudyCard
+                  key={level.id}
+                  to={`/reading/${level.id}`}
+                  level={level}
+                  glyph={level.glyph ?? GLYPH.reading}
+                >
+                  {saved && (
+                    <div className="flex flex-col gap-1.5">
+                      <Progress
+                        value={((done ?? 0) / saved.readings.length) * 100}
+                        className="h-1.5"
+                      />
+                      <p className="text-muted-foreground text-xs">
+                        {saved.readings.length} lecturas · {done} respondidas
+                      </p>
+                    </div>
+                  )}
+                </StudyCard>
+              )
+            })}
           </Group>
           <Group title="Teoría" icon={<BookOpen />}>
             {(theory.data ?? []).map((level) => {

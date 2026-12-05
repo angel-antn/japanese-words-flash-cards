@@ -9,6 +9,7 @@ import Session from '@/routes/Session'
 import InstallGuide from '@/routes/InstallGuide'
 import Progress from '@/routes/Progress'
 import { TheoryLevel, TheoryQuiz, TheoryTopic } from '@/routes/Theory'
+import { ReadingLevel, ReadingPage, ReadingQuiz } from '@/routes/Readings'
 
 function App() {
   const { pathname } = useLocation()
@@ -54,6 +55,12 @@ function App() {
           <Route path="/session" element={<Session />} />
           <Route path="/install" element={<InstallGuide />} />
           <Route path="/progress" element={<Progress />} />
+          <Route path="/reading/:levelId" element={<ReadingLevel />} />
+          <Route path="/reading/:levelId/:readingId" element={<ReadingPage />} />
+          <Route
+            path="/reading/:levelId/:readingId/quiz"
+            element={<ReadingQuiz />}
+          />
           <Route path="/theory/:levelId" element={<TheoryLevel />} />
           <Route path="/theory/:levelId/quiz" element={<TheoryQuiz />} />
           <Route path="/theory/:levelId/:topicId" element={<TheoryTopic />} />

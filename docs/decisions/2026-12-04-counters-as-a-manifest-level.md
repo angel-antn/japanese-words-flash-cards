@@ -13,7 +13,7 @@ Counters are a new entry in the manifest gist, not new code:
 { "id": "counters", "name": "Contadores", "url": "https://gist.github.com/angel-antn/1de35820c0b99713017d36ad11119bb6" }
 ```
 
-The gist holds 201 cards. Each counter is one category, named `<use> (<kanji>)`:
+The gist started with 201 cards. Each counter is one category, named `<use> (<kanji>)`:
 
 | Category | Ids |
 | --- | --- |
@@ -35,6 +35,9 @@ The gist holds 201 cards. Each counter is one category, named `<use> (<kanji>)`:
 | `veces (回)` | 151–160 |
 | `edad (歳)` | 161–170 |
 | `días del mes (日)` | 171–201 |
+| `precio en yenes (円)` | 202–220 |
+
+The price counter 円 was added later (2026-12-04): 19 cards, from 100 to 1.000 in hundreds and from 1.000 to 10.000 in thousands (`ひゃくえん` 百円 … `いちまんえん` 一万円), which makes 220 cards. Unlike the other counters it does not go from 1 to 10, because prices in yen start in the hundreds; those amounts also practice the sound changes of 百 and 千 (さんびゃく, ろっぴゃく, はっぴゃく, さんぜん, はっせん).
 
 Conventions used for the entries:
 

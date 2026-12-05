@@ -124,7 +124,9 @@ export function TheoryLevel() {
     <div className="flex flex-col gap-6">
       <Back to="/" label="Inicio" />
       <div>
-        <h1 className="title-accent text-2xl font-bold">{meta.name}</h1>
+        <h1 className="title-accent text-2xl font-bold after:mb-2">
+          {meta.name}
+        </h1>
         <p className="text-muted-foreground text-sm">{meta.description}</p>
       </div>
 
@@ -354,8 +356,10 @@ export function TheoryTopic() {
         </Badge>
         <h1
           className={cn(
-            'title-accent text-2xl font-bold break-words sm:text-3xl',
-            romaji && 'leading-loose'
+            'title-accent text-2xl leading-tight font-bold break-words after:mb-1 sm:text-3xl',
+            // Room above for the rōmaji only; a loose line height would also
+            // push the bar away from the title.
+            romaji && 'pt-2'
           )}
         >
           <Jp text={topic.title} romaji={romaji} />

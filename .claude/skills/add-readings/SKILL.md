@@ -56,7 +56,7 @@ at the end of the level.
 ## Step 4 — Validate (required, stop if it fails)
 
 ```bash
-node scripts/validate-readings.mjs scratchpad/level.json
+node scripts/validate-readings.ts scratchpad/level.json
 ```
 
 It checks the shape, that every kanji carries a reading in the markup, the question types,
@@ -82,7 +82,7 @@ use the file name the gist already has (`keys[0]` above), never a new one.
 ## Step 6 — Verify
 
 ```bash
-node scripts/validate-readings.mjs <level gist URL>
+node scripts/validate-readings.ts <level gist URL>
 ```
 
 GitHub can take up to a minute to serve an edited gist; then reload the app.

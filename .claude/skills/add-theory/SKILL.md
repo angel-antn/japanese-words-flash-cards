@@ -56,7 +56,7 @@ existing topic takes the next free number, and a new topic goes at the end of th
 ## Step 4 — Validate (required, stop if it fails)
 
 ```bash
-node scripts/validate-theory.mjs scratchpad/level.json
+node scripts/validate-theory.ts scratchpad/level.json
 ```
 
 It checks the shape, the question types, kana-only Japanese, blanks, tiles and duplicate ids.
@@ -82,7 +82,7 @@ above all て-forms, counters and adjective conjugations.
 ## Step 6 — Verify
 
 ```bash
-node scripts/validate-theory.mjs <level gist URL>
+node scripts/validate-theory.ts <level gist URL>
 ```
 
 Remind the user to reload the app. The app skips GitHub's 5-minute cache, so the change shows on the next load; the plain `raw` URL used by `curl` and the validator may still return the old version for a few minutes.

@@ -27,6 +27,7 @@ Then add a line to the index below. When a decision changes, the old one is not 
 ## Index
 
 <!-- newest first: - [YYYY-MM-DD — Title](file.md) — one-line summary -->
+- [2026-12-05 — Tests in Vitest, validators in TypeScript](2026-12-05-vitest-and-typescript-scripts.md) — `pnpm test` runs Vitest on the logic; the content validators are `.ts` files that share the app's types
 - [2026-12-05 — Readings section](2026-12-05-readings-section.md) — a section to practice reading: 20 readings and 200 questions per level, written with kanji and a choice of furigana, rōmaji or nothing; translation on tap; own index gist
 - [2026-12-04 — Introductory level](2026-12-04-introductory-level.md) — "Kanji introductorio" (10 kanji, 68 cards) and "Teoría introductorio" (15 topics, 330 questions); level 1 kanji deck cleaned so no word repeats across the three kanji decks
 - [2026-12-04 — Academy logo in the header and app icon](2026-12-04-academy-logo-in-the-header.md) — the Academia Himeji logo, used with the academy's permission as stated by the user; traced to `src/assets/logo.svg`; the app icon is its castle in white on blue

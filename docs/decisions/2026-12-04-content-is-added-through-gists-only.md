@@ -24,7 +24,7 @@ The two roots, both in `src/data/manifest.ts`:
 - `THEORY_URL` → theory index: theory levels, each `{ topics, questions }`.
 - `READINGS_URL` → readings index: reading levels, each `{ readings, questions }`.
 
-What the review added was the missing procedure, not structure: the `add-theory` skill, with the content rules in `.claude/skills/add-theory/content-brief.md`, next to `scripts/validate-theory.mjs`.
+What the review added was the missing procedure, not structure: the `add-theory` skill, with the content rules in `.claude/skills/add-theory/content-brief.md`, next to `scripts/validate-theory.ts`.
 
 What does need code, by design: a new kind of section on the home, a new exercise type, a new study mode, a new per-level option.
 

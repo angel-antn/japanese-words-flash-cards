@@ -27,7 +27,7 @@ The course has a level before level 1, "Introductorio" (`Introductorio_pdf.pdf`,
 - 15 topics and 330 questions, 22 per topic, in the same format as level 1. Topic ids, in order: `sentence-order`, `greetings-and-introductions`, `honorifics`, `writing-systems`, `pronouns`, `desu-and-wa`, `questions-with-ka`, `demonstratives`, `numbers`, `mo-nationality-age`, `possession-no`, `family`, `classroom-phrases-and-names`, `masu-verbs-and-wo`, `kanji-basics`.
 - **A topic only uses grammar taught in it or earlier.** The learner is a beginner, so for example there are no verbs other than です before `masu-verbs-and-wo`, and the particles に, で, と and へ are left to level 1.
 - **Kana, not rōmaji.** The slides write most Japanese in rōmaji; the content is in kana and the app draws the rōmaji above it.
-- **`allowKanji`.** The topic `kanji-basics` is about kanji, so it carries `"allowKanji": true` and may show kanji (only 日 月 木 山 川 田 人 口 車 門 水 心 手, always with the reading next to them). Every other topic stays kana only. `scripts/validate-theory.mjs` reads the flag.
+- **`allowKanji`.** The topic `kanji-basics` is about kanji, so it carries `"allowKanji": true` and may show kanji (only 日 月 木 山 川 田 人 口 車 門 水 心 手, always with the reading next to them). Every other topic stays kana only. `scripts/validate-theory.ts` reads the flag.
 - Standard grammar is taught where the slides differ: じゅっさい (the slides say "juusai"), は with どれ and どの instead of が, which is not taught at this level.
 
 As with level 1, the questions were drafted by five parallel agents from one brief and all pass the validator. The fill answers and the tables of the riskiest topics (numbers, ages, です, ます forms, katakana names, kanji readings) were read by hand; the rest was not reviewed line by line.

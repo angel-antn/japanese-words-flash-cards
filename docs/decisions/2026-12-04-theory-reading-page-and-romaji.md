@@ -24,7 +24,7 @@ The first reading page of a theory topic was plain text with a bare table and a 
 - Particles are written as pronounced and set apart: わたしは → watashi wa, ほんを → hon o, がっこうへ → gakkou e. The copula and a final か are also set apart: だれですか → dare desu ka.
 - The quiz had no rōmaji at first; it was added with the [introductory level](2026-12-04-introductory-level.md), under the same switch.
 
-`scripts/check-romaji.mjs` is the self-check for the converter (`node scripts/check-romaji.mjs`).
+The converter's tests are in `src/lib/romaji.test.ts` (`pnpm test`); they began as a standalone script and moved to Vitest on 2026-12-05.
 
 ## Why
 - Generating rōmaji in code covers all 15 topics and any future level with no extra writing, and cannot drift from the kana. Storing it would have meant a second copy of every Japanese string.

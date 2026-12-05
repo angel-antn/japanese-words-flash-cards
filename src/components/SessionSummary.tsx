@@ -27,7 +27,9 @@ export default function SessionSummary({
   return (
     <div className="flex flex-col items-center gap-6 py-4">
       <div className="text-center">
-        <h1 className="text-2xl font-bold">¡Sesión completada!</h1>
+        <h1 className="title-accent text-2xl font-bold after:mx-auto">
+          ¡Sesión completada!
+        </h1>
         <p className="text-muted-foreground text-sm">
           Acertaste {session.correct} de {total} ({pct}%).
         </p>
@@ -36,7 +38,7 @@ export default function SessionSummary({
       <div className="grid w-full grid-cols-2 gap-3">
         <Card>
           <CardContent className="flex flex-col items-center py-2">
-            <span className="text-3xl font-bold text-[var(--success)]">
+            <span className="text-3xl font-bold text-success">
               {session.correct}
             </span>
             <span className="text-muted-foreground text-sm">Aciertos</span>

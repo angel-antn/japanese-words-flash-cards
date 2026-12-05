@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#5ea7ef" />
     <meta name="description" content="Flashcards para estudiar vocabulario japonés por nivel JLPT." />
     <link rel="apple-touch-icon" href="/pwa-192.png" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -12,6 +12,15 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="JP Cards" />
     <title>Japan Flashcards</title>
+    <script>
+      // Apply the saved (or system) color mode before the first paint.
+      // Keep in step with src/lib/theme.ts.
+      try {
+        var t = localStorage.getItem('jf.theme')
+        if (t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

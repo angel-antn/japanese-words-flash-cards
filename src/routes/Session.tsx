@@ -2,6 +2,7 @@ import { startTransition } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Undo2, Volume2, X } from 'lucide-react'
 
+import type { Word } from '@/data/types'
 import { useFlashcards } from '@/context/FlashcardsContext'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -11,8 +12,8 @@ import TypingView from '@/components/TypingView'
 import SessionSummary from '@/components/SessionSummary'
 import { canSpeak, speak } from '@/lib/speech'
 import { categoryColor } from '@/lib/categories'
+import Tip from '@/components/Tip'
 import { Badge } from '@/components/ui/badge'
-import { cn } from '@/lib/utils'
 
 export default function Session() {
   const {
@@ -58,6 +59,24 @@ export default function Session() {
   const wordId = session.queue[session.index]
   const word = words.find((w) => w.id === wordId)
   if (!word) return <Navigate to="/" replace />
+
+  // What the card shows, which is not always the word as stored:
+  // - kanji decks quiz the written form, so it becomes the headline and the
+  //   reading moves next to the meaning;
+  // - in levels like counters the kanji (三台) gives the answer away, so it is
+  //   left out while the Japanese side is the prompt.
+  const kanjiDeck = level?.kind === 'kanji'
+  const hideKanji =
+    level?.hideKanjiInQuestion && session.orientation === 'jp-meaning'
+  const view = (w: Word): Word =>
+    kanjiDeck && w.kanji
+      ? { ...w, word: w.kanji, kanji: null, meaning: `${w.meaning} · ${w.word}` }
+      : hideKanji
+        ? { ...w, kanji: null }
+        : w
+  // Typing in a kanji deck: read the kanji, type its reading.
+  const typingView = (w: Word): Word =>
+    kanjiDeck && w.kanji ? { ...w, meaning: w.kanji, kanji: null } : w
 
   // Same color as the level's chips: index by first appearance in the list.
   const categoryIndex = [...new Set(words.map((w) => w.category))].indexOf(
@@ -106,27 +125,32 @@ export default function Session() {
         </Button>
       </div>
 
-      <Badge
-        variant="outline"
-        className={cn('self-center', categoryColor(categoryIndex))}
-      >
-        {word.category.charAt(0).toUpperCase() + word.category.slice(1)}
-      </Badge>
+      <div className="self-center">
+        <Tip text={level?.categoryNotes?.[word.category]}>
+          <Badge variant="outline" className={categoryColor(categoryIndex)}>
+            {word.category.charAt(0).toUpperCase() + word.category.slice(1)}
+          </Badge>
+        </Tip>
+      </div>
 
       {session.mode === 'flashcard' ? (
         <FlashcardView
           key={session.index}
-          word={word}
+          word={view(word)}
           orientation={session.orientation}
           onAnswer={recordAnswer}
         />
       ) : session.mode === 'typing' ? (
-        <TypingView key={session.index} word={word} onAnswer={recordAnswer} />
+        <TypingView
+          key={session.index}
+          word={typingView(word)}
+          onAnswer={recordAnswer}
+        />
       ) : (
         <ChoiceView
           key={session.index}
-          word={word}
-          allWords={words}
+          word={view(word)}
+          allWords={words.map(view)}
           orientation={session.orientation}
           onAnswer={recordAnswer}
         />

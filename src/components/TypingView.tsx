@@ -4,16 +4,7 @@ import { ArrowRight, Check, X } from 'lucide-react'
 import type { Word } from '@/data/types'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-
-/** Katakana → hiragana (fixed code-point offset), drop spaces. */
-function normalizeKana(s: string) {
-  return s
-    .trim()
-    .replace(/[ァ-ヶ]/g, (c) =>
-      String.fromCharCode(c.charCodeAt(0) - 0x60)
-    )
-    .replace(/[\s\u3000]/g, '')
-}
+import { normalizeKana } from '@/lib/kana'
 
 export default function TypingView({
   word,
@@ -62,7 +53,7 @@ export default function TypingView({
           aria-label="Respuesta en japonés"
           className={cn(
             'border-input bg-background h-14 w-full rounded-lg border px-4 text-center text-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
-            result === true && 'border-[var(--success)] bg-[var(--success)]/10',
+            result === true && 'border-success bg-success/10',
             result === false && 'border-destructive bg-destructive/10'
           )}
         />

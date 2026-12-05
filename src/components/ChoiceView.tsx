@@ -114,7 +114,7 @@ export default function ChoiceView({
                 'flex items-center justify-between gap-3 rounded-lg border p-4 text-left text-base transition-colors',
                 'hover:bg-accent disabled:cursor-default',
                 showCorrect &&
-                  'border-[var(--success)] bg-[var(--success)]/10 text-foreground',
+                  'border-success bg-success/10 text-foreground',
                 showWrong && 'border-destructive bg-destructive/10',
                 revealed && !showCorrect && !showWrong && 'opacity-60'
               )}
@@ -126,7 +126,7 @@ export default function ChoiceView({
                 {opt.label}
               </span>
               {showCorrect && (
-                <Check className="size-5 text-[var(--success)]" />
+                <Check className="size-5 text-success" />
               )}
               {showWrong && <X className="text-destructive size-5" />}
             </button>

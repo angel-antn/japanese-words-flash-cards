@@ -5,12 +5,15 @@ import {
   ChevronRight,
   Download,
   Menu,
+  Moon,
   RefreshCw,
   Sparkles,
 } from 'lucide-react'
 
 import { clearCache } from '@/data/remote'
+import { useDarkMode } from '@/lib/theme'
 import { Button } from '@/components/ui/button'
+import { Switch } from '@/components/ui/switch'
 import {
   Dialog,
   DialogClose,
@@ -35,6 +38,7 @@ export default function AppMenu() {
   const [open, setOpen] = useState(false)
   const [confirm, setConfirm] = useState(false)
   const close = () => setOpen(false)
+  const [dark, setDark] = useDarkMode()
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -42,17 +46,17 @@ export default function AppMenu() {
           <Menu className="size-5" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 top-0 right-0 left-auto flex h-full w-80 max-w-[85vw] translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-0 p-0 duration-300 data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100 [&>button]:text-primary-foreground [&>button]:opacity-80">
-        <div className="bg-primary text-primary-foreground px-5 pt-5 pb-6">
+      <DialogContent className="data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 top-0 right-0 left-auto flex h-full w-80 max-w-[85vw] translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-0 p-0 duration-300 data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100 [&>button]:text-highlight-foreground [&>button]:opacity-80">
+        <div className="bg-highlight text-highlight-foreground px-5 pt-5 pb-6">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25">
+            <span className="grid size-10 place-items-center rounded-xl bg-highlight-foreground/15 ring-highlight-foreground/25 ring-1">
               <Sparkles className="size-5" />
             </span>
             <div>
-              <DialogTitle className="text-base text-primary-foreground">
+              <DialogTitle className="text-highlight-foreground text-base">
                 Japan Flashcards
               </DialogTitle>
-              <DialogDescription className="text-primary-foreground/75 text-xs">
+              <DialogDescription className="text-highlight-foreground/80 text-xs">
                 Vocabulario JLPT, a tu ritmo
               </DialogDescription>
             </div>
@@ -61,7 +65,7 @@ export default function AppMenu() {
 
         <nav className="flex flex-col gap-1 p-3">
           <Link to="/progress" className={row} onClick={close}>
-            <span className={`${tile} bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300`}>
+            <span className={`${tile} bg-primary/10 text-primary`}>
               <BarChart3 />
             </span>
             <span className={label}>
@@ -72,7 +76,7 @@ export default function AppMenu() {
           </Link>
 
           <Link to="/install" className={row} onClick={close}>
-            <span className={`${tile} bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300`}>
+            <span className={`${tile} bg-success/10 text-success`}>
               <Download />
             </span>
             <span className={label}>
@@ -84,8 +88,20 @@ export default function AppMenu() {
 
           <div className="bg-border/60 mx-3 my-1 h-px" />
 
+          <Switch checked={dark} onCheckedChange={setDark} className={row}>
+            <span className={`${tile} bg-highlight/10 text-highlight`}>
+              <Moon />
+            </span>
+            <span className={label}>
+              <span className={title}>Modo oscuro</span>
+              <span className={hint}>
+                {dark ? 'Activado' : 'Desactivado'}
+              </span>
+            </span>
+          </Switch>
+
           <button type="button" className={row} onClick={() => setConfirm(true)}>
-            <span className={`${tile} bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300`}>
+            <span className={`${tile} bg-streak/15 text-streak`}>
               <RefreshCw />
             </span>
             <span className={label}>

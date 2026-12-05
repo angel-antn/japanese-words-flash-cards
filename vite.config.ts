@@ -24,8 +24,9 @@ export default defineConfig({
         short_name: 'JP Cards',
         description: 'Flashcards para estudiar vocabulario japonés por nivel JLPT.',
         lang: 'es',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        // Brand blue and white; keep in step with src/index.css.
+        theme_color: '#5ea7ef',
+        background_color: '#ffffff',
         display: 'standalone',
         start_url: '/',
         scope: '/',

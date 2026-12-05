@@ -50,11 +50,34 @@ function writeCache(url: string, data: unknown) {
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { cache: 'no-cache' })
+  // GitHub's CDN keeps a gist's raw file for 5 minutes. A changing query string
+  // skips that copy, so an edited gist shows up on the next load.
+  const fresh = `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`
+  const res = await fetch(fresh, { cache: 'no-cache' })
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
   // Gist raw is served as text/plain, so parse manually.
   const text = await res.text()
   return JSON.parse(text) as T
+}
+
+/**
+ * Fetches JSON, caches it and falls back to the cache when offline.
+ * `validate` returns null for unusable data. Resolves null if there is nothing.
+ */
+export async function loadCached<T>(
+  url: string,
+  validate: (data: unknown) => T | null
+): Promise<T | null> {
+  const rawUrl = toRawGistUrl(url)
+  try {
+    const data = validate(await fetchJson(rawUrl))
+    if (data === null) throw new Error('Invalid data')
+    writeCache(rawUrl, data)
+    return data
+  } catch {
+    const cached = readCache<unknown>(rawUrl)
+    return cached === null ? null : validate(cached)
+  }
 }
 
 function validateManifest(data: unknown): LevelMeta[] {

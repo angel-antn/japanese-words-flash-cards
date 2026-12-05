@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Flame, Trash2 } from 'lucide-react'
+import { ArrowLeft, CalendarCheck, Flame, Target, Trash2 } from 'lucide-react'
 
 import { useFlashcards } from '@/context/FlashcardsContext'
 import type { Word } from '@/data/types'
@@ -22,12 +22,13 @@ const DAY = 86_400_000
 const dateKey = (d: Date) => d.toISOString().slice(0, 10)
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-// Sequential ramp, one hue light→dark: new → learning → reviewing → mastered.
+// Blue, light→dark, while a word is on its way (new → learning → reviewing);
+// pink once it is mastered.
 const STAGES = [
-  { key: 'new', label: 'Nuevas', cls: 'bg-indigo-200 dark:bg-indigo-900' },
-  { key: 'learning', label: 'Aprendiendo', cls: 'bg-indigo-400 dark:bg-indigo-700' },
-  { key: 'reviewing', label: 'Repasando', cls: 'bg-indigo-600 dark:bg-indigo-500' },
-  { key: 'mastered', label: 'Dominadas', cls: 'bg-indigo-900 dark:bg-indigo-300' },
+  { key: 'new', label: 'Nuevas', cls: 'bg-primary/15' },
+  { key: 'learning', label: 'Aprendiendo', cls: 'bg-primary/50' },
+  { key: 'reviewing', label: 'Repasando', cls: 'bg-primary' },
+  { key: 'mastered', label: 'Dominadas', cls: 'bg-highlight' },
 ] as const
 type Stage = (typeof STAGES)[number]['key']
 
@@ -65,17 +66,17 @@ export default function Progress() {
         <Button asChild variant="ghost" size="sm" className="-ml-2 w-fit text-muted-foreground">
           <Link to="/">
             <ArrowLeft className="size-4" />
-            Niveles
+            Inicio
           </Link>
         </Button>
-        <h1 className="text-2xl font-bold">Tu progreso</h1>
+        <h1 className="title-accent text-2xl font-bold">Tu progreso</h1>
       </div>
 
       {/* Headline numbers */}
       <div className="grid grid-cols-3 gap-3">
-        <Stat label="Racha" value={`${streak}`} unit={streak === 1 ? 'día' : 'días'} icon={<Flame className="size-4 text-orange-500" />} />
-        <Stat label="Sesiones · 7 días" value={`${recent.length}`} />
-        <Stat label="Aciertos · 7 días" value={accuracy === null ? '—' : `${accuracy}`} unit={accuracy === null ? '' : '%'} />
+        <Stat label="Racha" value={`${streak}`} unit={streak === 1 ? 'día' : 'días'} icon={<Flame className="size-4 text-streak" />} />
+        <Stat label="Sesiones · 7 días" value={`${recent.length}`} icon={<CalendarCheck className="text-primary size-4" />} />
+        <Stat label="Aciertos · 7 días" value={accuracy === null ? '—' : `${accuracy}`} unit={accuracy === null ? '' : '%'} icon={<Target className="text-primary size-4" />} />
       </div>
 
       {/* Activity calendar */}
@@ -100,7 +101,7 @@ export default function Progress() {
                 title={c.key}
                 className={cn(
                   'size-3.5 rounded-sm sm:size-4',
-                  c.future ? 'bg-transparent' : daySet.has(c.key) ? 'bg-primary' : 'bg-muted'
+                  c.future ? 'bg-transparent' : daySet.has(c.key) ? 'bg-primary' : 'bg-primary/10'
                 )}
               />
             ))}

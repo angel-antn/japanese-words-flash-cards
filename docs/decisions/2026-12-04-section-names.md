@@ -13,10 +13,11 @@ The `name` of each manifest entry, as shown on the home:
 | --- | --- |
 | `n5` | Vocabulario recomendado N5 |
 | `counters` | Contadores |
+| `kanji-intro` | Kanji introductorio |
 | `kanji-1` | Kanji nivel 1 |
 | `kanji-verbs` | Kanji de verbos |
 
-The theory level `level-1`, in the theory index, is named "Teoría nivel 1". The home groups everything under three headings: Flashcards, Kanji and Teoría, and its title is "Elige qué estudiar".
+The theory levels, in the theory index, are `intro` "Teoría introductorio" and `level-1` "Teoría nivel 1". The home groups everything under three headings: Flashcards, Kanji and Teoría, and its title is "Elige qué estudiar".
 
 Only the `name` in the manifest gist changed. The ids stay the same, so saved progress and selections are not affected.
 

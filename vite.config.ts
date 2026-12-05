@@ -22,7 +22,8 @@ export default defineConfig({
       manifest: {
         name: 'Japan Flashcards',
         short_name: 'JP Cards',
-        description: 'Flashcards para estudiar vocabulario japonés por nivel JLPT.',
+        description:
+          'Estudia japonés con flashcards de vocabulario, kanji y teoría con ejercicios.',
         lang: 'es',
         // Brand blue and white; keep in step with src/index.css.
         theme_color: '#5ea7ef',

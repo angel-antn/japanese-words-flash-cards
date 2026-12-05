@@ -1,7 +1,7 @@
 # Kanji section as decks of kind "kanji"
 
 - **Date:** 2026-12-04
-- **Status:** active
+- **Status:** active; the card counts of level 1 were superseded by [the introductory level](2026-12-04-introductory-level.md), which moved seven kanji out of this deck
 
 ## Context
 A section to review kanji was requested, grouped by level like the theory. The course slides have no kanji list: only one repeated slide with the stroke order of 日本語. The kanji used across the slides' example sentences were taken as level 1.

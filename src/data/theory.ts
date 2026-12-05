@@ -17,6 +17,8 @@ export type Topic = {
   title: string
   summary: string
   sections: TheorySection[]
+  /** Set on a topic about kanji itself; elsewhere Japanese is kana only. */
+  allowKanji?: boolean
 }
 
 type QuestionBase = { id: number; topic: string; explain?: string }

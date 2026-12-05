@@ -18,7 +18,8 @@ import {
   type Question,
   type TranslateQuestion,
 } from '@/data/theory'
-import { normalizeKana } from '@/lib/kana'
+import { matchesAnswer } from '@/lib/kana'
+import Jp from '@/components/Jp'
 import { canSpeak, speak } from '@/lib/speech'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -37,10 +38,12 @@ type OnResult = (correct: boolean) => void
 
 function Choice({
   q,
+  romaji,
   done,
   onResult,
 }: {
   q: ChoiceQuestion
+  romaji: boolean
   done: boolean
   onResult: OnResult
 }) {
@@ -82,7 +85,9 @@ function Choice({
                 String.fromCharCode(65 + i)
               )}
             </span>
-            <span className="min-w-0 break-words">{opt}</span>
+            <span className={cn('min-w-0 break-words', romaji && 'leading-loose')}>
+              <Jp text={opt} romaji={romaji} />
+            </span>
           </button>
         )
       })}
@@ -107,8 +112,7 @@ function Fill({
 }) {
   const check = () => {
     if (done || !value.trim()) return
-    const typed = normalizeKana(value)
-    onResult(q.answers.some((a) => normalizeKana(a) === typed))
+    onResult(matchesAnswer(value, q.answers))
   }
   return (
     <form
@@ -128,7 +132,11 @@ function Fill({
         value={value}
         disabled={done}
         onChange={(e) => setValue(e.target.value)}
-        placeholder={q.hint ? `Escribe en kana (${q.hint})` : 'Escribe en kana…'}
+        placeholder={
+          q.hint
+            ? `Kana o rōmaji (${q.hint})`
+            : 'Escribe en kana o rōmaji…'
+        }
         aria-label="Lo que falta en la oración"
         className={cn(
           'border-input bg-background h-12 w-full rounded-xl border px-4 text-center text-xl outline-none placeholder:text-sm focus-visible:ring-[3px] focus-visible:ring-ring/50',
@@ -150,11 +158,13 @@ const TILE =
 
 function Translate({
   q,
+  romaji,
   done,
   correct,
   onResult,
 }: {
   q: TranslateQuestion
+  romaji: boolean
   done: boolean
   correct: boolean
   onResult: OnResult
@@ -192,7 +202,7 @@ function Translate({
             onClick={() => setChosen((c) => c.filter((x) => x !== i))}
             className={cn(TILE, 'border-primary/40 font-medium')}
           >
-            {tiles[i]}
+            <Jp text={tiles[i]} romaji={romaji} />
           </button>
         ))}
       </div>
@@ -212,7 +222,7 @@ function Translate({
                   : 'hover:border-primary hover:bg-primary/5 active:translate-y-px'
               )}
             >
-              {tile}
+              <Jp text={tile} romaji={romaji} />
             </button>
           )
         })}
@@ -228,11 +238,19 @@ function Translate({
 }
 
 /** The fill sentence, with what the learner typed shown inside the blank. */
-function FillSentence({ q, value }: { q: FillQuestion; value: string }) {
+function FillSentence({
+  q,
+  value,
+  romaji,
+}: {
+  q: FillQuestion
+  value: string
+  romaji: boolean
+}) {
   const [before, after] = q.prompt.split(BLANK)
   return (
     <p lang="ja" className="text-2xl leading-loose font-semibold break-words">
-      {before}
+      <Jp text={before} romaji={romaji} />
       <span
         className={cn(
           'border-primary mx-1 inline-block min-w-12 border-b-2 px-1 text-center',
@@ -241,7 +259,7 @@ function FillSentence({ q, value }: { q: FillQuestion; value: string }) {
       >
         {value || '？'}
       </span>
-      {after}
+      <Jp text={after} romaji={romaji} />
     </p>
   )
 }
@@ -249,10 +267,12 @@ function FillSentence({ q, value }: { q: FillQuestion; value: string }) {
 export default function TheoryQuestion({
   question: q,
   topicTitle,
+  romaji,
   onNext,
 }: {
   question: Question
   topicTitle?: string
+  romaji: boolean
   onNext: (correct: boolean) => void
 }) {
   const [correct, setCorrect] = useState<boolean | null>(null)
@@ -270,16 +290,17 @@ export default function TheoryQuestion({
           {type.label}
         </span>
         {q.type === 'fill' ? (
-          <FillSentence q={q} value={fillValue} />
+          <FillSentence q={q} value={fillValue} romaji={romaji} />
         ) : (
           <p
             lang={jpPrompt ? 'ja' : undefined}
             className={cn(
               'font-semibold break-words',
-              jpPrompt ? 'text-2xl leading-relaxed' : 'text-xl'
+              jpPrompt ? 'text-2xl' : 'text-xl',
+              romaji ? 'leading-loose' : 'leading-relaxed'
             )}
           >
-            {q.prompt}
+            <Jp text={q.prompt} romaji={romaji} />
           </p>
         )}
         {q.type === 'fill' && (
@@ -302,7 +323,7 @@ export default function TheoryQuestion({
       </div>
 
       {q.type === 'choice' ? (
-        <Choice q={q} done={done} onResult={setCorrect} />
+        <Choice q={q} romaji={romaji} done={done} onResult={setCorrect} />
       ) : q.type === 'fill' ? (
         <Fill
           q={q}
@@ -313,7 +334,13 @@ export default function TheoryQuestion({
           onResult={setCorrect}
         />
       ) : (
-        <Translate q={q} done={done} correct={!!correct} onResult={setCorrect} />
+        <Translate
+          q={q}
+          romaji={romaji}
+          done={done}
+          correct={!!correct}
+          onResult={setCorrect}
+        />
       )}
 
       {done && (
@@ -339,11 +366,13 @@ export default function TheoryQuestion({
                 {correct ? '¡Correcto!' : 'Respuesta correcta'}
               </p>
               {!correct && (
-                <p className="text-lg break-words">{answerText(q)}</p>
+                <p className={cn('text-lg break-words', romaji && 'leading-loose')}>
+                  <Jp text={answerText(q)} romaji={romaji} />
+                </p>
               )}
               {q.explain && (
                 <p className="text-muted-foreground mt-1 text-sm break-words">
-                  {q.explain}
+                  <Jp text={q.explain} romaji={romaji} />
                 </p>
               )}
             </div>

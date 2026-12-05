@@ -38,3 +38,19 @@ Both additions were made with gists only. The code changes in this pass are the 
 - A word should be studied in one deck only; otherwise the same card comes back in two places with separate progress.
 - The introductory deck owns a kanji once the course teaches it there, so level 1 only keeps what is new at that level.
 - The slides' mistakes were fixed instead of copied because the deck is for learning the words; the list of fixes is above so they can be checked against the course.
+
+## Changes after testing it as a beginner would use it
+
+The level was driven by hand in the browser. It worked, and four things were changed because the learner of this level cannot read kana yet and may not have a Japanese keyboard:
+
+- **Rōmaji in the exercises.** Prompts, options, tiles, feedback and the review list show rōmaji above the kana, with a "Rōmaji" switch in the quiz header. It is the same preference as on the reading page (`src/lib/useRomaji.ts`). This reverses the earlier choice of leaving the quiz without rōmaji.
+- **Answers can be typed in rōmaji.** Fill-in answers and the Escribir mode of the decks accept kana or rōmaji (`matchesAnswer` in `src/lib/kana.ts`). A particle may be typed as it sounds or letter by letter: `wa` or `ha` for は, `o` or `wo` for を. Long vowels must be typed as written in kana (`ohayou`, not `ohayo`).
+- **Kanji categories are the kanji alone** (`日`, not `日 (día, sol)`), in both `kanji-intro` and `kanji-1`. The category is shown above the card during a session, so the meaning in its name gave the answer away. The meaning moved into the category note, next to the readings, which is only shown on hover or tap.
+- **The home refreshes every deck.** Its counts come from each deck's words, which were only fetched when a deck was opened, so a new deck showed no count and an edited one an old count.
+
+Rōmaji also got better at particles: a double particle stays together (いしゃでは → isha dewa), and the copula is set apart even with nothing before it (ではありません → dewa arimasen).
+
+Known limits, left as they are:
+
+- A lone は in running text is always read as the particle, so in the page about the kana table ("la fila de は") its rōmaji says "wa".
+- In Escribir on a kanji deck, a right answer moves on without showing the meaning.

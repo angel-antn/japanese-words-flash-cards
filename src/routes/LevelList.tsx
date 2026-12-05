@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
   AlertCircle,
@@ -35,7 +35,14 @@ export default function LevelList() {
     statOf,
     masteredCount,
     streak,
+    ensureWords,
   } = useFlashcards()
+
+  // Counts on the cards come from each deck's words: fetch them all here, so a
+  // new or edited deck shows its real numbers without being opened first.
+  useEffect(() => {
+    for (const level of levels) if (level.url) ensureWords(level.id)
+  }, [levels, ensureWords])
 
   const theory = useTheoryLevels()
   const decks = levels.filter((l) => l.kind !== 'kanji')

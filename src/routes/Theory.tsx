@@ -28,6 +28,7 @@ import {
 import TheoryQuestion from '@/components/TheoryQuestion'
 import Jp from '@/components/Jp'
 import { KANA_RUN } from '@/lib/romaji'
+import { useRomaji } from '@/lib/useRomaji'
 import { canSpeak, speak } from '@/lib/speech'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
@@ -189,30 +190,6 @@ export function TheoryLevel() {
       </div>
     </div>
   )
-}
-
-const ROMAJI_KEY = 'jf.romaji'
-
-/** Whether to show rōmaji over the kana. On by default, remembered per device. */
-function useRomaji() {
-  const [on, setOn] = useState(() => {
-    try {
-      return localStorage.getItem(ROMAJI_KEY) !== 'off'
-    } catch {
-      return true
-    }
-  })
-  const toggle = () => {
-    setOn((v) => {
-      try {
-        localStorage.setItem(ROMAJI_KEY, v ? 'off' : 'on')
-      } catch {
-        /* ignore quota errors */
-      }
-      return !v
-    })
-  }
-  return [on, toggle] as const
 }
 
 function Section({
@@ -494,6 +471,7 @@ function QuizRun({
   onRestart: () => void
 }) {
   const [results, setResults] = useState<boolean[]>([])
+  const [romaji, toggleRomaji] = useRomaji()
   const total = questions.length
   const index = results.length
 
@@ -532,14 +510,18 @@ function QuizRun({
             <ul className="flex flex-col gap-2">
               {missed.map((q) => (
                 <li key={q.id} className="rounded-lg border p-3">
-                  <p className="text-sm break-words">{q.prompt}</p>
+                  <p className={cn('text-sm break-words', romaji && 'leading-loose')}>
+                    <Jp text={q.prompt} romaji={romaji} />
+                  </p>
                   <p className="flex items-start gap-1.5 font-medium break-words">
                     <Check className="mt-1 size-4 shrink-0 text-success" />
-                    {answerText(q)}
+                    <span className={cn('min-w-0', romaji && 'leading-loose')}>
+                      <Jp text={answerText(q)} romaji={romaji} />
+                    </span>
                   </p>
                   {q.explain && (
                     <p className="text-muted-foreground text-sm break-words">
-                      {q.explain}
+                      <Jp text={q.explain} romaji={romaji} />
                     </p>
                   )}
                 </li>
@@ -561,6 +543,13 @@ function QuizRun({
         <span className="text-muted-foreground text-sm tabular-nums">
           {index + 1}/{total}
         </span>
+        <Switch
+          checked={romaji}
+          onCheckedChange={toggleRomaji}
+          className="text-muted-foreground text-xs"
+        >
+          Rōmaji
+        </Switch>
         <Button asChild variant="ghost" size="icon" aria-label="Salir">
           <Link to={exitTo}>
             <X className="size-4" />
@@ -571,6 +560,7 @@ function QuizRun({
         key={question.id}
         question={question}
         topicTitle={topicTitles[question.topic]}
+        romaji={romaji}
         onNext={(correct) => {
           markSeen(levelId, question.id)
           setResults((r) => [...r, correct])

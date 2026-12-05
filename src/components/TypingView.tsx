@@ -4,7 +4,7 @@ import { ArrowRight, Check, X } from 'lucide-react'
 import type { Word } from '@/data/types'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { normalizeKana } from '@/lib/kana'
+import { matchesAnswer } from '@/lib/kana'
 
 export default function TypingView({
   word,
@@ -18,10 +18,10 @@ export default function TypingView({
 
   const check = () => {
     if (result !== null || !value.trim()) return
-    const typed = normalizeKana(value)
-    const ok =
-      typed === normalizeKana(word.word) ||
-      (!!word.kanji && typed === normalizeKana(word.kanji))
+    const ok = matchesAnswer(value, [
+      word.word,
+      ...(word.kanji ? [word.kanji] : []),
+    ])
     setResult(ok)
     if (ok) window.setTimeout(() => onAnswer(true), 700)
   }
@@ -49,7 +49,7 @@ export default function TypingView({
           value={value}
           disabled={result !== null}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Escribe en kana…"
+          placeholder="Escribe en kana o rōmaji…"
           aria-label="Respuesta en japonés"
           className={cn(
             'border-input bg-background h-14 w-full rounded-lg border px-4 text-center text-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',

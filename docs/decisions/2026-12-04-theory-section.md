@@ -30,7 +30,7 @@ A section for grammar theory was requested, apart from the flashcards and groupe
 
 **Screens** (`src/routes/Theory.tsx`): `/theory/:levelId` (topics and "practice everything"), `/theory/:levelId/:topicId` (reading page) and `/theory/:levelId/quiz` (`?n=` questions, optional `?topic=`).
 
-`scripts/validate-theory.mjs` checks a level file or gist URL and must pass before uploading.
+`scripts/validate-theory.ts` checks a level file or gist URL and must pass before uploading.
 
 ## Why
 - A separate index, not entries in the flashcard manifest: the build already in production reads that manifest and would show a theory entry as a broken deck.

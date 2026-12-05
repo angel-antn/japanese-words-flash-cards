@@ -21,6 +21,7 @@ pnpm install
 pnpm dev       # http://localhost:5173
 pnpm build     # tsc + vite build → dist/
 pnpm lint
+pnpm test      # Vitest: unit tests of the logic in src/lib, src/data and scripts/lib
 ```
 
 Deployed on Netlify with `netlify.toml` (Node 22, publishes `dist/`).
@@ -38,13 +39,13 @@ The app loads live from gists, with no rebuild:
 
 `kanji` can be `null`. `category` is lowercase; when missing, the word falls under `variados`. Gist page URLs are converted to raw automatically. A `localStorage` cache serves as the offline fallback.
 
-3. **Theory index** (`THEORY_URL` in `src/data/manifest.ts`): an array of theory levels `{ id, name, description, url }`, each pointing to a gist shaped `{ topics, questions }`. The types are in `src/data/theory.ts`. Check a level before uploading it:
+3. **Theory index** (`THEORY_URL` in `src/data/manifest.ts`): an array of theory levels `{ id, name, description, url }`, each pointing to a gist shaped `{ topics, questions }`. The types are in `src/data/theory.ts`. Check a level before uploading it (Node 22.18 or newer runs the TypeScript file as it is):
 
 ```bash
-node scripts/validate-theory.mjs level.json   # or the gist URL
+node scripts/validate-theory.ts level.json   # or the gist URL
 ```
 
-4. **Readings index** (`READINGS_URL`): an array of reading levels, each pointing to a gist shaped `{ readings, questions }`. The types are in `src/data/readings.ts`. Check a level with `node scripts/validate-readings.mjs level.json`.
+4. **Readings index** (`READINGS_URL`): an array of reading levels, each pointing to a gist shaped `{ readings, questions }`. The types are in `src/data/readings.ts`. Check a level with `node scripts/validate-readings.ts level.json`.
 
 Other optional fields of a manifest level: `kind: "kanji"` (see Kanji above).
 
@@ -60,11 +61,9 @@ src/
   components/                    FlashcardView, ChoiceView, TypingView, TheoryQuestion, QuizRun, Jp, SessionSummary, Tip, ui/
   lib/                           categories (chip hues), theme (dark mode), srs, speech, kana, romaji, furigana, utils
 scripts/
-  validate-theory.mjs            checks a theory level before it goes to its gist
-  validate-readings.mjs          checks a reading level before it goes to its gist
-  check-romaji.mjs               self-check for the kana → rōmaji converter
-docs/
-  decisions/                     knowledge vault: one markdown file per project decision
+  validate-theory.ts             checks a theory level before it goes to its gist
+  validate-readings.ts           checks a reading level before it goes to its gist
+  lib/                           the checks themselves, shared by both and tested
 ```
 
 ## Theme

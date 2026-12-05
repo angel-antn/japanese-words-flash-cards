@@ -38,7 +38,7 @@ A section to practice reading was requested, placed between Kanji and Teoría on
 - `src/lib/furigana.ts` parses the markup and `src/components/Jp.tsx` draws the three modes; text without markup renders as before, so theory is unchanged. Audio and typed answers use the readings.
 - `/reading/:levelId/:readingId/quiz`: the questions of that reading. The best result is kept in `localStorage` under `jf.readings`.
 
-The quiz itself was moved out of the theory screen into `src/components/QuizRun.tsx`, shared by theory and readings. `scripts/validate-readings.mjs` checks a level; it shares its question checks with the theory validator (`scripts/lib/check-questions.mjs`).
+The quiz itself was moved out of the theory screen into `src/components/QuizRun.tsx`, shared by theory and readings. `scripts/validate-readings.ts` checks a level; it shares its question checks with the theory validator (`scripts/lib/check-questions.ts`).
 
 ## Why
 - A separate index, like theory, keeps older installed versions of the app from showing a reading level as a broken deck, and lets a level be added with gists only (skill `add-readings`).

@@ -22,7 +22,7 @@ The first reading page of a theory topic was plain text with a bare table and a 
 - A "Rōmaji" button on the topic page turns it off; the choice is kept in `localStorage` under `jf.romaji`. It is on by default.
 - Hepburn with long vowels spelled as typed: がっこう → gakkou, ケーキ → keeki.
 - Particles are written as pronounced and set apart: わたしは → watashi wa, ほんを → hon o, がっこうへ → gakkou e. The copula and a final か are also set apart: だれですか → dare desu ka.
-- The quiz has no rōmaji.
+- The quiz had no rōmaji at first; it was added with the [introductory level](2026-12-04-introductory-level.md), under the same switch.
 
 `scripts/check-romaji.mjs` is the self-check for the converter (`node scripts/check-romaji.mjs`).
 

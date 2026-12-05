@@ -1,6 +1,6 @@
 // Self-check for src/lib/romaji.ts. Run: node scripts/check-romaji.mjs
 import assert from 'node:assert/strict'
-import { toRomaji } from '../src/lib/romaji.ts'
+import { toRomaji, typedRomajiForms } from '../src/lib/romaji.ts'
 
 const cases = {
   わたしは: 'watashi wa',
@@ -36,7 +36,25 @@ const cases = {
   なに: 'nani',
   トイレは: 'toire wa',
   こんばんは: 'konbanwa',
+  いしゃでは: 'isha dewa',
+  ではありません: 'dewa arimasen',
+  がくせいではありませんでした: 'gakusei dewa arimasen deshita',
+  にほんには: 'nihon niwa',
 }
 for (const [kana, want] of Object.entries(cases))
   assert.equal(toRomaji(kana), want, kana)
-console.log(`romaji: ${Object.keys(cases).length} cases OK`)
+
+// What a learner may type instead of kana: as it sounds, or letter by letter.
+const typed = {
+  おはよう: ['ohayou'],
+  にっき: ['nikki'],
+  は: ['wa', 'ha'],
+  を: ['o', 'wo'],
+  わたしは: ['watashiwa', 'watashiha'],
+  ではありません: ['dewaarimasen', 'dehaarimasen'],
+  ほんや: ['honya'],
+}
+for (const [kana, want] of Object.entries(typed))
+  for (const w of want) assert.ok(typedRomajiForms(kana).includes(w), `${kana} → ${w}`)
+
+console.log(`romaji: ${Object.keys(cases).length + Object.keys(typed).length} cases OK`)

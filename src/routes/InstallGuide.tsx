@@ -89,7 +89,9 @@ export default function InstallGuide() {
             Inicio
           </Link>
         </Button>
-        <h1 className="title-accent text-2xl font-bold">Instalar la app</h1>
+        <h1 className="title-accent text-2xl font-bold after:mb-2">
+          Instalar la app
+        </h1>
         <p className="text-muted-foreground text-sm">
           Instálala en tu teléfono para abrirla como una app y usarla sin
           conexión.

@@ -40,7 +40,7 @@ const toHiragana = (s: string) =>
   s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
 
 /** One piece, already split: no spaces come out of here. */
-function romanize(kana: string): string {
+function romanize(kana: string, particles = true): string {
   const s = toHiragana(kana)
   let out = ''
   let double = false // a っ is waiting to double the next consonant
@@ -67,10 +67,12 @@ function romanize(kana: string): string {
     } else if (YOON[c] && SMALL_Y[next]) {
       r = YOON[c] + SMALL_Y[next]
       i++
-    } else if (c === 'は' && (dewa || last)) {
+    } else if (particles && c === 'は' && (dewa || last)) {
       r = 'wa'
-    } else if (c === 'へ' && last) {
+    } else if (particles && c === 'へ' && last) {
       r = 'e'
+    } else if (!particles && c === 'を') {
+      r = 'wo'
     } else if (c === 'ん') {
       // n' keeps ん apart from a following vowel or y (きんえん → kin'en).
       r = next && /[あいうえおやゆよ]/.test(next) ? "n'" : 'n'
@@ -103,7 +105,7 @@ function pieces(run: string): string[] {
     tail.unshift('か')
     s = s.slice(0, -1)
   }
-  const copula = s.match(/^(.+?)(ではありませんでした|ではありません|でした|です)$/)
+  const copula = s.match(/^(.*?)(ではありませんでした|ではありません|でした|です)$/)
   if (copula) {
     s = copula[1]
     const c = copula[2]
@@ -114,12 +116,16 @@ function pieces(run: string): string[] {
           ? ['では', 'ありません']
           : [c])
     )
+  } else if (s.length >= 4 && /(では|には|とは|へは)$/.test(s)) {
+    // A double particle stays together: いしゃでは → isha dewa.
+    tail.unshift(s.slice(-2))
+    s = s.slice(0, -2)
   } else if (s.length >= 3 && /[はをへ]$/.test(s)) {
     // Shorter runs are left whole: では, には, めは.
     tail.unshift(s.slice(-1))
     s = s.slice(0, -1)
   }
-  return [s, ...tail]
+  return [s, ...tail].filter(Boolean)
 }
 
 /**
@@ -128,7 +134,16 @@ function pieces(run: string): string[] {
  * (or alone), を → o, and は in では before あ/な (ではありません).
  */
 export function toRomaji(kana: string): string {
-  return pieces(kana).map(romanize).join(' ')
+  return pieces(kana).map((piece) => romanize(piece)).join(' ')
+}
+
+/**
+ * The spellings accepted when a learner types an answer in rōmaji instead of
+ * kana: as it sounds (は → wa) and letter by letter (は → ha), without spaces.
+ */
+export function typedRomajiForms(kana: string): string[] {
+  const squash = (s: string) => s.replace(/[\s']/g, '')
+  return [squash(toRomaji(kana)), squash(romanize(kana, false))]
 }
 
 /** Kana runs (hiragana, katakana, long mark) inside a longer text. */

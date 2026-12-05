@@ -22,6 +22,8 @@ const bad = (where, msg) => problems.push(`${where}: ${msg}`)
 const sameTiles = (a, b) => [...a].sort().join('\n') === [...b].sort().join('\n')
 
 const topicIds = new Set()
+// A topic about kanji itself sets `allowKanji: true`; everywhere else Japanese is kana only.
+const kanjiTopics = new Set(topics.filter((t) => t.allowKanji).map((t) => t.id))
 for (const t of topics) {
   if (topicIds.has(t.id)) bad(t.id, 'duplicate topic id')
   topicIds.add(t.id)
@@ -31,7 +33,7 @@ for (const t of topics) {
     if (s.table?.rows.some((r) => r.length !== s.table.head.length)) bad(t.id, `table in "${s.heading}" has uneven rows`)
     for (const e of s.examples ?? []) {
       if (!e.es) bad(t.id, `example without translation: ${e.jp}`)
-      if (KANJI.test(e.jp) || LATIN.test(e.jp)) bad(t.id, `example is not kana only: ${e.jp}`)
+      if ((!t.allowKanji && KANJI.test(e.jp)) || LATIN.test(e.jp)) bad(t.id, `example is not kana only: ${e.jp}`)
     }
   }
 }
@@ -42,7 +44,7 @@ for (const q of questions) {
   if (ids.has(q.id)) bad(at, 'duplicate id')
   ids.add(q.id)
   if (!topicIds.has(q.topic)) bad(at, `unknown topic "${q.topic}"`)
-  if (KANJI.test(JSON.stringify(q))) bad(at, 'contains kanji')
+  if (!kanjiTopics.has(q.topic) && KANJI.test(JSON.stringify(q))) bad(at, 'contains kanji')
   if (q.type === 'choice') {
     if (q.options?.length !== 4 || new Set(q.options).size !== 4) bad(at, 'needs 4 distinct options')
     if (typeof q.options?.[q.answer] !== 'string') bad(at, 'answer is not an option index')

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 
 import AppMenu from '@/components/AppMenu'
@@ -10,7 +11,15 @@ import Progress from '@/routes/Progress'
 import { TheoryLevel, TheoryQuiz, TheoryTopic } from '@/routes/Theory'
 
 function App() {
-  const inSession = useLocation().pathname === '/session'
+  const { pathname } = useLocation()
+  const inSession = pathname === '/session'
+  // A new screen starts at the top. Two things would otherwise move it: the
+  // browser keeps the scroll position of the screen you came from, and it
+  // also restores an old position once the content has loaded.
+  useEffect(() => {
+    history.scrollRestoration = 'manual'
+    window.scrollTo(0, 0)
+  }, [pathname])
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="border-b">
